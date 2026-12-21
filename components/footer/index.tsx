@@ -12,7 +12,7 @@ export default function Footer({ navigation, site }: FooterProps) {
   const nonprofitLine = formatNonprofitDisclaimer(site)
 
   return (
-    <footer className="border-t-4 border-primary bg-background px-4 py-6">
+    <footer className="border-t-4 border-primary bg-background px-4 py-6 print:hidden">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-2 text-sm text-muted-foreground">
           <small>© {year} Wiggelruhm. All rights reserved.</small>

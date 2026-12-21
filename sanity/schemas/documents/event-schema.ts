@@ -42,7 +42,8 @@ export default defineType({
         list: [
           { title: 'Series', value: 'series' },
           { title: 'Workshop', value: 'workshop' },
-          { title: 'Jam / Practice', value: 'jam' },
+          { title: 'Open Gym', value: 'openGym' },
+          { title: 'One-off Event', value: 'oneOff' },
         ],
         layout: 'radio',
       },
@@ -69,6 +70,24 @@ export default defineType({
       type: 'string',
       group: 'event',
       initialValue: '6:30pm - 8:30pm',
+    }),
+    defineField({
+      title: 'Show "Print document" button',
+      name: 'showPrintButton',
+      type: 'boolean',
+      group: 'event',
+      initialValue: false,
+      description:
+        'Adds a Print document button at the top of the event page. Printing uses a clean light layout.',
+    }),
+    defineField({
+      title: 'Show "Copy for AI" button',
+      name: 'showCopyForAiButton',
+      type: 'boolean',
+      group: 'event',
+      initialValue: false,
+      description:
+        'Adds a Copy for AI button next to Print document. It copies this event page as clean Markdown.',
     }),
     defineField({
       name: 'sections',

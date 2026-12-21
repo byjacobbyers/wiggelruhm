@@ -9,6 +9,8 @@ export const pagesQuery = groq`*[_type == "page" && defined(slug.current)] {
 }`
 
 export const pageQuery = groq`*[_type == "page" && slug.current == $slug][0] {
+  showPrintButton,
+  showCopyForAiButton,
   _id,
   _updatedAt,
   title,

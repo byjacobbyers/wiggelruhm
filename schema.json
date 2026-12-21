@@ -88,6 +88,44 @@
     }
   },
   {
+    "type": "type",
+    "name": "autoShareImage",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "heading": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "simpleText"
+          },
+          "optional": true
+        },
+        "background": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "primary"
+              },
+              {
+                "type": "string",
+                "value": "secondary"
+              },
+              {
+                "type": "string",
+                "value": "light"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
     "name": "normalText",
     "type": "type",
     "value": {
@@ -3648,6 +3686,14 @@
           },
           "optional": true
         },
+        "autoShareImage": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "autoShareImage"
+          },
+          "optional": true
+        },
         "shareGraphic": {
           "type": "objectAttribute",
           "value": {
@@ -3798,7 +3844,11 @@
             },
             {
               "type": "string",
-              "value": "jam"
+              "value": "openGym"
+            },
+            {
+              "type": "string",
+              "value": "oneOff"
             }
           ]
         },
@@ -3836,6 +3886,20 @@
         "type": "objectAttribute",
         "value": {
           "type": "string"
+        },
+        "optional": true
+      },
+      "showPrintButton": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "showCopyForAiButton": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
         },
         "optional": true
       },
@@ -4236,6 +4300,20 @@
               "value": "secondary"
             }
           ]
+        },
+        "optional": true
+      },
+      "showPrintButton": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "showCopyForAiButton": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
         },
         "optional": true
       },

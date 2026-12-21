@@ -6,6 +6,9 @@ export type EventSingleData = {
   location?: string | null
   sections?: unknown[] | null
   timeString?: string | null
+  eventType?: string | null
+  showPrintButton?: boolean | null
+  showCopyForAiButton?: boolean | null
   soldOut?: boolean | null
 }
 

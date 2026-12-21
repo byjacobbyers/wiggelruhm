@@ -111,7 +111,7 @@ export default async function SiteLayout({
         {site && <OrganizationJsonLd site={site} />}
         {isEnabled && <PreviewBar />}
         <SmoothScrollProvider>
-          <div className="sticky top-0 z-50 flex shrink-0 flex-col bg-background">
+          <div className="sticky top-0 z-50 flex shrink-0 flex-col bg-background print:hidden">
             <AnnouncementBar announcement={announcement} />
             <Header navigation={headerNav} />
           </div>

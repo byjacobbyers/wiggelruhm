@@ -491,3 +491,42 @@ html:not(.dark) [data-surface='secondary'] {
     margin-top: var(--space-2);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Print: pages come out as clean light documents. */
+@media print {
+  @page {
+    margin: 0.7in;
+  }
+
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #111827;
+  }
+
+  html,
+  body {
+    background: var(--background);
+  }
+
+  /* Interactive and ambient blocks make no sense on paper. */
+  .form-block,
+  .embed-block,
+  .video-block,
+  .cover-video {
+    display: none !important;
+  }
+
+  .content h1,
+  .content h2,
+  .content h3,
+  .content h4 {
+    break-after: avoid;
+  }
+
+  .content li,
+  .content blockquote {
+    break-inside: avoid;
+  }
+}
