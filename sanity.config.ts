@@ -19,6 +19,9 @@ import {getPublicSiteUrl} from './lib/site-url'
 
 const baseUrl = getPublicSiteUrl()
 
+/** Document types offered in the global "+" (new document) menu. */
+const GLOBAL_NEW_DOCUMENT_TYPES = new Set(['page', 'event'])
+
 export default defineConfig({
   name: 'default',
   title: 'Wiggelruhm',
@@ -55,15 +58,22 @@ export default defineConfig({
         },
       },
     }),
-    visionTool({defaultApiVersion: apiVersion}),
+    // Vision is a developer query console. Next inlines NODE_ENV into the
+    // Studio bundle at build time, so it is simply absent from production.
+    ...(process.env.NODE_ENV === 'development'
+      ? [visionTool({ defaultApiVersion: apiVersion })]
+      : []),
   ],
   document: {
     newDocumentOptions: (prev, { creationContext }) => {
       if (creationContext.type === 'global') {
-        return prev.filter((template) => template.templateId !== 'mux.videoAsset')
+        return prev.filter((template) => GLOBAL_NEW_DOCUMENT_TYPES.has(template.templateId))
       }
       return prev
     },
+  },
+  tasks: {
+    enabled: false
   },
   releases: {
     enabled: false

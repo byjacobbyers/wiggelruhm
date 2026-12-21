@@ -1,12 +1,15 @@
 export type EventSingleData = {
-  title?: string
+  title?: string | null
   image?: unknown
-  startDate?: string
-  endDate?: string
-  location?: string
-  sections?: unknown[]
-  timeString?: string
-  soldOut?: boolean
+  startDate?: string | null
+  endDate?: string | null
+  location?: string | null
+  sections?: unknown[] | null
+  timeString?: string | null
+  eventType?: string | null
+  showPrintButton?: boolean | null
+  showCopyForAiButton?: boolean | null
+  soldOut?: boolean | null
 }
 
 export type EventSingleProps = {

@@ -1,6 +1,8 @@
 'use client'
 
 import { format } from 'date-fns'
+import CopyForAiButton from '@/components/copy-for-ai-button'
+import PrintButton from '@/components/print-button'
 import Sections from "@/components/sections"
 
 import type { EventSingleProps } from '@/types/components/event-single-type'
@@ -8,6 +10,13 @@ import type { EventSingleProps } from '@/types/components/event-single-type'
 const parseSanityDate = (dateStr: string) => {
   const [year, month, day] = dateStr.split('-').map(Number)
   return new Date(year, month - 1, day)
+}
+
+const EVENT_TYPE_LABELS: Record<string, string> = {
+  series: 'Series',
+  workshop: 'Workshop',
+  openGym: 'Open Gym',
+  oneOff: 'Event',
 }
 
 export default function EventSingle({ event }: EventSingleProps) {
@@ -21,11 +30,34 @@ export default function EventSingle({ event }: EventSingleProps) {
     )
   }
 
-  const { title, startDate, endDate, location, sections = [], timeString, soldOut } = event
+  const {
+    title,
+    startDate,
+    endDate,
+    location,
+    sections = [],
+    timeString,
+    soldOut,
+    eventType,
+    showPrintButton,
+    showCopyForAiButton,
+  } = event
+  const typeLabel = eventType ? EVENT_TYPE_LABELS[eventType] : null
 
   return (
     <article className="flex min-h-screen flex-col items-center gap-y-24 pb-12">
+      {showPrintButton || showCopyForAiButton ? (
+        <div className="container flex w-full justify-end gap-3 px-5 pt-6 -mb-16 print:hidden">
+          {showPrintButton ? <PrintButton /> : null}
+          {showCopyForAiButton ? <CopyForAiButton /> : null}
+        </div>
+      ) : null}
       <section className="container flex flex-col items-center py-24 text-center content">
+        {typeLabel ? (
+          <p className="mb-3 text-sm font-semibold tracking-wider text-muted-foreground uppercase">
+            {typeLabel}
+          </p>
+        ) : null}
         <h1 className="mb-6">{title || 'Untitled Event'}</h1>
         {soldOut && <span className="text-destructive font-semibold mb-6">Sold Out</span>}
         <div className="flex flex-col gap-2 text-xl text-muted-foreground content">

@@ -23,6 +23,8 @@ export const eventQuery = groq`*[_type == "event" && slug.current == $slug][0] {
   endDate,
   timeString,
   eventType,
+  showPrintButton,
+  showCopyForAiButton,
   soldOut,
   location,
   seo {

@@ -1,5 +1,5 @@
 import { defineField, defineType } from 'sanity'
-import { DocumentIcon } from '@sanity/icons'
+import { DocumentIcon } from '@sanity/icons/Document'
 
 export default defineType({
   name: 'page',
@@ -40,6 +40,24 @@ export default defineType({
         ],
       },
       initialValue: 'primary',
+    }),
+    defineField({
+      title: 'Show "Print document" button',
+      name: 'showPrintButton',
+      type: 'boolean',
+      group: 'page',
+      initialValue: false,
+      description:
+        'Adds a Print document button above the first section. Printing uses a clean light layout.',
+    }),
+    defineField({
+      title: 'Show "Copy for AI" button',
+      name: 'showCopyForAiButton',
+      type: 'boolean',
+      group: 'page',
+      initialValue: false,
+      description:
+        'Adds a Copy for AI button next to Print document. It copies this page as clean Markdown, ready to paste into an AI chat.',
     }),
     defineField({
       name: 'sections',

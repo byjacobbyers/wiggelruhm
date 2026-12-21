@@ -1,0 +1,60 @@
+{
+  "shadow": {
+    "DEFAULT": {
+      "$value": "0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 1px 2px -1px hsl(0 0% 0% / 0.05)",
+      "$type": "shadow"
+    },
+    "2xl": {
+      "$value": "0px 1px 4px 0px hsl(0 0% 0% / 0.13)",
+      "$type": "shadow"
+    },
+    "2xs": {
+      "$value": "0px 1px 4px 0px hsl(0 0% 0% / 0.03)",
+      "$type": "shadow"
+    },
+    "blur": {
+      "$value": "4px",
+      "$type": "shadow"
+    },
+    "color": {
+      "$value": "#000000",
+      "$type": "shadow"
+    },
+    "lg": {
+      "$value": "0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 4px 6px -1px hsl(0 0% 0% / 0.05)",
+      "$type": "shadow"
+    },
+    "md": {
+      "$value": "0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 2px 4px -1px hsl(0 0% 0% / 0.05)",
+      "$type": "shadow"
+    },
+    "opacity": {
+      "$value": "0.05",
+      "$type": "shadow"
+    },
+    "sm": {
+      "$value": "0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 1px 2px -1px hsl(0 0% 0% / 0.05)",
+      "$type": "shadow"
+    },
+    "spread": {
+      "$value": "0px",
+      "$type": "shadow"
+    },
+    "x": {
+      "$value": "0px",
+      "$type": "shadow"
+    },
+    "xl": {
+      "$value": "0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 8px 10px -1px hsl(0 0% 0% / 0.05)",
+      "$type": "shadow"
+    },
+    "xs": {
+      "$value": "0px 1px 4px 0px hsl(0 0% 0% / 0.03)",
+      "$type": "shadow"
+    },
+    "y": {
+      "$value": "1px",
+      "$type": "shadow"
+    }
+  }
+}
