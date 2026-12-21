@@ -90,7 +90,7 @@ export async function POST(request: Request) {
       return Response.json(
         {
           error:
-            'Please confirm your message is about the jam and not a business pitch',
+            'Please confirm your message is about Wiggelruhm and not a business pitch',
         },
         { status: 400 }
       )

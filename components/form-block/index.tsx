@@ -229,10 +229,10 @@ export default function FormBlock({
                   />
                   <div className="space-y-0.5">
                     <Label htmlFor="not-soliciting">
-                      My message is about the jam, not a business pitch
+                      My message is about Wiggelruhm, not a business pitch
                     </Label>
                     <p className="text-sm text-muted-foreground">
-                      Feedback, questions, and offers to teach or facilitate are all
+                      Questions, feedback, collaborations and event ideas are all
                       welcome. We are not seeking SEO, web, marketing, or other
                       business services, and those pitches will not receive a reply.
                     </p>

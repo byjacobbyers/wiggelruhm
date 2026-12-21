@@ -1,0 +1,16 @@
+{
+  "font": {
+    "sans": {
+      "$value": "Merriweather Sans, ui-sans-serif, sans-serif, system-ui",
+      "$type": "fontFamily"
+    },
+    "serif": {
+      "$value": "Merriweather, ui-serif, serif",
+      "$type": "fontFamily"
+    },
+    "mono": {
+      "$value": "JetBrains Mono, monospace",
+      "$type": "fontFamily"
+    }
+  }
+}
