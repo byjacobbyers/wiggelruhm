@@ -1,5 +1,5 @@
 import { defineType, defineField } from 'sanity'
-import { BlockElementIcon } from '@sanity/icons'
+import { BlockElementIcon } from '@sanity/icons/BlockElement'
 import { sectionPaddingField } from '../fields/section-padding-field'
 import { sectionBackgroundColorField } from '../fields/section-background-color-field'
 

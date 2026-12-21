@@ -4,9 +4,8 @@ import type { PageSingleProps } from '@/types/components/page-single-type'
 
 export default function Page({ page }: PageSingleProps) {
   if (!page) return null
-  const { sections = [], backgroundColor: backgroundColorRaw = 'primary' } = page
-  const backgroundColor =
-    backgroundColorRaw === 'lavaLamp' ? 'primary' : backgroundColorRaw ?? 'primary'
+  const { sections, backgroundColor: backgroundColorRaw } = page
+  const backgroundColor = backgroundColorRaw ?? 'primary'
   const surfaceProps =
     backgroundColor === 'primary' || backgroundColor === 'secondary'
       ? { 'data-surface': backgroundColor as 'primary' | 'secondary' }
@@ -22,7 +21,7 @@ export default function Page({ page }: PageSingleProps) {
         {...surfaceProps}
         className="relative z-10 flex w-full flex-1 flex-col items-center bg-background"
       >
-        <Sections body={sections} />
+        <Sections body={sections ?? []} />
       </main>
     </div>
   )

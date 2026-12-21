@@ -19,7 +19,7 @@ const defaultTitle = 'Wiggelruhm'
 const defaultDescription = 'Wiggelruhm'
 const defaultOgImage = `${baseUrl}/opengraph-image.png`
 
-type SeoType = {
+export type SeoType = {
   metaTitle?: string
   metaDesc?: string
   noIndex?: boolean
@@ -28,21 +28,55 @@ type SeoType = {
   }
 }
 
+export type OgDocumentRef = { slug: string; type: 'page' | 'event' | 'post' }
+
+export function buildGeneratedOgImageUrl(ref: OgDocumentRef): string {
+  const qs = new URLSearchParams({ slug: ref.slug, type: ref.type })
+  return buildUrl(`/api/og?${qs.toString()}`)
+}
+
+function shareGraphicOgUrl(seo?: SeoType): string | undefined {
+  if (!seo?.shareGraphic?.asset?.url) return undefined
+  return urlFor(seo.shareGraphic.asset as Parameters<typeof urlFor>[0])
+    .width(1200)
+    .height(630)
+    .url()
+}
+
+function resolveOgImageUrl(
+  pageSeo?: SeoType,
+  globalSeo?: SeoType,
+  ogDocument?: OgDocumentRef
+): string {
+  const pageGraphic = shareGraphicOgUrl(pageSeo)
+  if (pageGraphic) return pageGraphic
+  if (ogDocument) return buildGeneratedOgImageUrl(ogDocument)
+  const siteGraphic = shareGraphicOgUrl(globalSeo)
+  if (siteGraphic) return siteGraphic
+  return defaultOgImage
+}
+
 export function generateMetadata(
   pageSeo?: SeoType,
   globalSeo?: SeoType,
   fallbackTitle?: string,
   fallbackDescription?: string,
-  options?: { url?: string; titleSuffix?: string }
+  options?: {
+    url?: string
+    titleSuffix?: string
+    ogDocument?: OgDocumentRef
+    siteTitle?: string
+  }
 ): Metadata {
-  const title = pageSeo?.metaTitle || globalSeo?.metaTitle || fallbackTitle || defaultTitle
+  const title =
+    pageSeo?.metaTitle ||
+    globalSeo?.metaTitle ||
+    options?.siteTitle ||
+    fallbackTitle ||
+    defaultTitle
   const description = pageSeo?.metaDesc || globalSeo?.metaDesc || fallbackDescription || defaultDescription
   const noIndex = pageSeo?.noIndex ?? false
-  const ogImage = pageSeo?.shareGraphic?.asset?.url
-    ? urlFor(pageSeo.shareGraphic.asset as Parameters<typeof urlFor>[0]).width(1200).height(630).url()
-    : globalSeo?.shareGraphic?.asset?.url
-    ? urlFor(globalSeo.shareGraphic.asset as Parameters<typeof urlFor>[0]).width(1200).height(630).url()
-    : defaultOgImage
+  const ogImage = resolveOgImageUrl(pageSeo, globalSeo, options?.ogDocument)
   const pageUrl = options?.url ? buildUrl(options.url) : baseUrl
   const finalTitle = options?.titleSuffix ? `${title}${options.titleSuffix}` : title
 
@@ -57,56 +91,174 @@ export function generateMetadata(
       url: pageUrl,
       images: [{ url: ogImage, width: 1200, height: 630, alt: finalTitle }],
     },
-    twitter: { card: 'summary_large_image', title: finalTitle, description },
+    twitter: {
+      card: 'summary_large_image',
+      title: finalTitle,
+      description,
+      images: [ogImage],
+    },
   }
+}
+
+/** CMS-editable structured-data overrides (schemas in sanity/schemas/objects/*-json-ld-schema.ts). */
+export type PageJsonLdOverrides = {
+  pageType?: string | null
+  name?: string | null
+  description?: string | null
+}
+
+export type ArticleJsonLdOverrides = {
+  headline?: string | null
+  description?: string | null
+  authorName?: string | null
+  articleSection?: string | null
+}
+
+export type EventJsonLdOverrides = {
+  description?: string | null
+  eventStatus?: string | null
+  eventAttendanceMode?: string | null
+  organizerName?: string | null
+  organizerUrl?: string | null
+  offersUrl?: string | null
+  offersPrice?: string | null
+  offersPriceCurrency?: string | null
+  offersAvailability?: string | null
+}
+
+const PAGE_JSON_LD_TYPES = new Set<string>([
+  'WebPage',
+  'AboutPage',
+  'ContactPage',
+  'CollectionPage',
+  'FAQPage',
+  'Service',
+])
+
+/** Normalize Schema.org enum values to full URLs when editors pick short codes. */
+function schemaOrgEnum(value: string | null | undefined) {
+  if (!value) return undefined
+  if (value.startsWith('http')) return value
+  return `https://schema.org/${value}`
 }
 
 export function generateWebPageJsonLd(data: {
   title: string
-  description?: string
+  description?: string | null
   url: string
-  seo?: { shareGraphic?: { asset?: { url: string } } }
-  _updatedAt?: string
+  seo?: SeoType | null
+  _updatedAt?: string | null
+  jsonLd?: PageJsonLdOverrides | null
 }) {
   const pageUrl = data.url.startsWith('http') ? data.url : buildUrl(data.url)
+  const overrides = data.jsonLd
+  const rawType = overrides?.pageType || 'WebPage'
+  const pageType = PAGE_JSON_LD_TYPES.has(rawType) ? rawType : 'WebPage'
+  const name = overrides?.name || data.title
+  const description = overrides?.description || data.description
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: data.title,
-    ...(data.description && { description: data.description }),
+    '@type': pageType,
+    name,
+    ...(description && { description }),
     url: pageUrl,
     ...(data._updatedAt && { dateModified: new Date(data._updatedAt).toISOString() }),
   }
 }
 
+export function generateArticleJsonLd(data: {
+  title: string
+  description?: string | null
+  url: string
+  image?: { asset?: { url?: string | null } | null } | null
+  datePublished?: string | null
+  _updatedAt?: string | null
+  author?: { title?: string | null; primaryJobTitle?: string | null } | null
+  jsonLd?: ArticleJsonLdOverrides | null
+}) {
+  const articleUrl = data.url.startsWith('http') ? data.url : buildUrl(data.url)
+  const overrides = data.jsonLd
+  const headline = overrides?.headline || data.title
+  const description = overrides?.description || data.description
+  const authorName = overrides?.authorName || data.author?.title
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    ...(description && { description }),
+    url: articleUrl,
+    mainEntityOfPage: articleUrl,
+    ...(overrides?.articleSection && { articleSection: overrides.articleSection }),
+    ...(data.image?.asset?.url && { image: data.image.asset.url }),
+    ...(data.datePublished && { datePublished: data.datePublished }),
+    ...(data._updatedAt && { dateModified: new Date(data._updatedAt).toISOString() }),
+    ...(authorName && {
+      author: {
+        '@type': 'Person',
+        name: authorName,
+        ...(data.author?.primaryJobTitle && { jobTitle: data.author.primaryJobTitle }),
+      },
+    }),
+  }
+}
+
 export function generateEventJsonLd(data: {
   title: string
-  description?: string
+  description?: string | null
   url: string
   startDate: string
-  endDate?: string
-  location?: string
-  image?: { asset?: { url?: string } }
-  _updatedAt?: string
+  endDate?: string | null
+  location?: string | null
+  image?: { asset?: { url?: string | null } | null } | null
+  _updatedAt?: string | null
+  jsonLd?: EventJsonLdOverrides | null
 }) {
   const eventUrl = data.url.startsWith('http') ? data.url : buildUrl(data.url)
-  return {
+  const overrides = data.jsonLd
+  const description = overrides?.description || data.description
+  const eventStatus = schemaOrgEnum(overrides?.eventStatus)
+  const eventAttendanceMode = schemaOrgEnum(overrides?.eventAttendanceMode)
+  const offersAvailability = schemaOrgEnum(overrides?.offersAvailability)
+
+  const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: data.title,
-    ...(data.description && { description: data.description }),
+    ...(description && { description }),
     url: eventUrl,
     startDate: data.startDate,
     ...(data.endDate && { endDate: data.endDate }),
     ...(data.location && { location: { '@type': 'Place', name: data.location } }),
+    ...(eventStatus && { eventStatus }),
+    ...(eventAttendanceMode && { eventAttendanceMode }),
     ...(data.image?.asset?.url && {
       image: urlFor(data.image.asset as Parameters<typeof urlFor>[0]).width(1200).height(630).url(),
     }),
     ...(data._updatedAt && { dateModified: new Date(data._updatedAt).toISOString() }),
   }
+
+  if (overrides?.organizerName || overrides?.organizerUrl) {
+    schema.organizer = {
+      '@type': 'Organization',
+      ...(overrides.organizerName && { name: overrides.organizerName }),
+      ...(overrides.organizerUrl && { url: overrides.organizerUrl }),
+    }
+  }
+
+  if (overrides?.offersUrl || overrides?.offersPrice || offersAvailability) {
+    schema.offers = {
+      '@type': 'Offer',
+      ...(overrides?.offersUrl && { url: overrides.offersUrl }),
+      ...(overrides?.offersPrice && { price: overrides.offersPrice }),
+      ...(overrides?.offersPriceCurrency && { priceCurrency: overrides.offersPriceCurrency }),
+      ...(offersAvailability && { availability: offersAvailability }),
+    }
+  }
+
+  return schema
 }
 
-function extractTextFromPortableText(content: unknown): string {
+export function extractTextFromPortableText(content: unknown): string {
   if (typeof content === 'string') return content
   if (!content || !Array.isArray(content)) return ''
   return (content as Array<{ _type?: string; children?: Array<{ text?: string }> }>)
@@ -128,6 +280,8 @@ export type SiteType = {
   addressRegion?: string
   postalCode?: string
   addressCountry?: string
+  latitude?: number
+  longitude?: number
   sameAs?: string[]
   seo?: { metaDesc?: string }
   organizationJsonLd?: {
@@ -139,7 +293,6 @@ export type SiteType = {
     email?: string
     telephone?: string
     priceRange?: string
-    nonprofitId?: string
   }
 }
 
@@ -152,6 +305,9 @@ export function generateOrganizationJsonLd(site: SiteType | null) {
       url: baseUrl,
     }
   }
+  // LocalBusiness alongside Organization: the jam has a Google Business Profile
+  // with a fixed address/hours, and priceRange is only valid on LocalBusiness.
+  // (DanceGroup would misdescribe it — that's for performing companies.)
   const org = site.organizationJsonLd
   const logoUrl = org?.logo?.asset?.url
     ? (urlFor(org.logo.asset as Parameters<typeof urlFor>[0]).width(600).height(60).url())
@@ -162,7 +318,7 @@ export function generateOrganizationJsonLd(site: SiteType | null) {
 
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'LocalBusiness'],
     name,
     ...(org?.legalName && { legalName: org.legalName }),
     ...(org?.description && { description: org.description }),
@@ -174,7 +330,6 @@ export function generateOrganizationJsonLd(site: SiteType | null) {
     ...(email && { email }),
     ...(org?.telephone && { telephone: org.telephone }),
     ...(org?.priceRange && { priceRange: org.priceRange }),
-    ...(org?.nonprofitId && { taxID: org.nonprofitId }),
   }
 
   if (
@@ -194,12 +349,21 @@ export function generateOrganizationJsonLd(site: SiteType | null) {
     }
   }
 
+  if (typeof site.latitude === 'number' && typeof site.longitude === 'number') {
+    ;(schema as Record<string, unknown>).geo = {
+      '@type': 'GeoCoordinates',
+      latitude: site.latitude,
+      longitude: site.longitude,
+    }
+  }
+
   if (Array.isArray(site.sameAs) && site.sameAs.length > 0) {
     ;(schema as Record<string, unknown>).sameAs = site.sameAs.filter(Boolean)
   }
 
   return schema
 }
+
 
 export function generateWebSiteJsonLd(site: SiteType | null) {
   const name = site?.organizationJsonLd?.name || site?.title || 'Wiggelruhm'
@@ -210,6 +374,24 @@ export function generateWebSiteJsonLd(site: SiteType | null) {
     url: baseUrl,
     publisher: { '@type': 'Organization', name },
   }
+}
+
+/** Loose section shape shared by page/event sections; generated query types are wider. */
+export type SectionLike = {
+  _type?: string | null
+  active?: boolean | null
+  faqs?: Array<{ question?: string | null; answer?: unknown }> | null
+}
+
+/** Collect FAQ JSON-LD from active faqBlock sections on a page/event. */
+export function faqJsonLdFromSections(sections?: SectionLike[] | null) {
+  const faqBlocks = sections?.filter((s) => s._type === 'faqBlock' && s.active !== false) || []
+  const allFaqs = faqBlocks.flatMap((b) =>
+    (b.faqs || [])
+      .filter((f): f is { question: string; answer: unknown } => Boolean(f?.question))
+      .map((f) => ({ question: f.question as string, answer: f.answer }))
+  )
+  return generateFAQJsonLd(allFaqs)
 }
 
 export function generateFAQJsonLd(faqs: Array<{ question: string; answer: unknown }>) {

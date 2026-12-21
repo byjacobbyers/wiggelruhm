@@ -19,6 +19,8 @@ import SmoothScrollProvider from "@/components/smooth-scroll-provider"
 import { Providers } from "@/components/providers"
 import OrganizationJsonLd from "@/components/organization-jsonld"
 import type { AnnouncementType } from "@/types/documents/announcement-type"
+import type { SiteType } from "@/lib/seo"
+import type { BaseRouteType } from "@/types/objects/route-type"
 
 export const revalidate = 60
 
@@ -43,9 +45,9 @@ export default async function SiteLayout({
         sanityFetch({ query: footerQuery }),
       ])
       return {
-        site: siteRes.data,
-        headerNav: headerRes.data,
-        footerNav: footerRes.data,
+        site: siteRes.data as SiteType | null,
+        headerNav: headerRes.data as { items?: BaseRouteType[] } | null,
+        footerNav: footerRes.data as { items?: BaseRouteType[] } | null,
       }
     } catch {
       // CMS unreachable or invalid project (e.g. CI placeholders) — still render shell
@@ -59,7 +61,7 @@ export default async function SiteLayout({
       query: AnnouncementQuery,
       params: { today: todayLocal },
     })
-    announcement = announcementRes.data
+    announcement = announcementRes.data as AnnouncementType | null
   } catch {
     announcement = null
   }
