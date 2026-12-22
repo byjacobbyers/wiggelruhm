@@ -29,8 +29,8 @@ const bg = normalizeSectionBackground(backgroundColor)
 ## Backgrounds and surfaces
 
 - Section backgrounds are `transparent | primary | secondary`, from
-  `lib/section-background.ts`. No one-off background stacks. A fourth surface is a decision
-  for Jacob.
+  `lib/section-background.ts`. No one-off background stacks. A fourth surface changes the design system for
+  every section: explain that to the owner and get a clear yes first.
 - `secondary` remaps the CSS variables through `[data-surface='secondary']`; `primary` pins
   the base palette so a primary section looks the same on any page surface. A section uses
   `bg-background`, `text-foreground` and the default button and lets the surface do the rest.

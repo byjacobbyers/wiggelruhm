@@ -10,8 +10,10 @@ before a redesign should find everything in the same place afterwards.
 **Who you are working with:** assume the person in the conversation is the site owner, not a
 developer, with no knowledge of Git, Sanity, Next.js or Vercel. Do the technical work for
 them, explain the system in plain language so they can make good decisions, and follow
-`working-with-the-owner.md`. Changes to these rules, and anything that reaches `main`, go
-through Jacob.
+`working-with-the-owner.md`. The owner, Zach, runs the redesign and launches it himself;
+you take it live when he says so (`staging-workflow.md`). Jacob built the site and wrote
+these rules. He is the backup for the few things only he can do, and changes to the rules
+go through him.
 
 Project instructions are split under [`.claude/rules/`](.claude/rules/). Claude Code loads
 every `*.md` there automatically. Keep this file thin: add new topics as separate rule files,
@@ -22,7 +24,7 @@ not more sections here.
 | `working-with-the-owner.md` | Plain language, Git handled for them, how to ask for a go-ahead, how to explain the system, sizing new requests |
 | `project-basics.md` | Commands, where things live, content model, the Wiggelruhm name |
 | `redesign-playbook.md` | Turning a mockup (Squarespace, screenshots) into this site: order of work, what must not change |
-| `staging-workflow.md` | Staging branches and links, the shared live dataset, how work reaches `main` |
+| `staging-workflow.md` | Staging branches and links, the shared live dataset, going live and undoing it |
 | `prefer-existing-sections.md` | Reuse, restyle or extend a block before adding one; ask before new code |
 | `tokens-and-styling.md` | Tokens, theme utilities, shadcn/ui, every place the palette is repeated |
 | `section-composition.md` | Section shell, backgrounds and surfaces, shared fields |
