@@ -9,15 +9,35 @@ structure, get as close to the look as it allows, and say what differs.
 
 ## 1. Read the mockup before writing code
 
-Look at every page of the mockup at phone and desktop widths. If the Squarespace URL cannot be
-opened from here, ask for screenshots of each page instead of guessing. Write down:
+When given the Squarespace address, scrape it yourself. Do not start by asking for
+screenshots.
+
+- Find every page: the navigation, footer links and `/sitemap.xml`.
+- Fetch each page's HTML and the stylesheets it loads. Squarespace keeps the site's colours,
+  fonts and spacing in CSS variables and site-wide styles; read them from there.
+- Open each page in the browser (Playwright is installed) at 390px and 1280px wide. Take
+  full-page screenshots, and read the *computed* styles of the real elements: body text,
+  each heading level, links, buttons, header, footer, section backgrounds, content width,
+  corner radius, shadows. Computed values beat guesses from a screenshot.
+- Look at hover and open states too: menus, buttons, accordions, the mobile menu.
+- Use what you scrape to match the look. Do not copy Squarespace markup, class names,
+  scripts or image URLs into this repo.
+
+Write down:
 
 - Colours: page background, text, main brand colour, second colour, borders, muted text,
   button fill and button text.
 - Type: heading and body fonts, sizes per heading level and body, weights, letter spacing.
+  If a font is not on Google Fonts, say so and propose the closest one that is.
 - Shape: corner radius, shadows, spacing rhythm, content width.
 - Header, footer and navigation layout.
 - Every distinct section, page by page, in order.
+
+If the site cannot be reached, find out why before falling back. A password page: ask the
+person for the site password (Squarespace trial sites have one) or to make the site public.
+A blocked connection from this environment: say so plainly, then ask for full-page
+screenshots of every page at phone and desktop width. Only ask for screenshots for what you
+could not get yourself.
 
 ## 2. Map every mockup section, and get a yes
 

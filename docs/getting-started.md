@@ -20,21 +20,18 @@ it before anything reaches the live site.
 
 ## Part 1: accounts (about 20 minutes, once)
 
-You need four accounts, and you already have one of them (Sanity). Send Jacob your GitHub
-username and the email address you used when you are done with step 1.
+You need three accounts, and you already have one of them (Sanity). Send Jacob your GitHub
+username when you are done with step 1.
 
 1. **GitHub** — where the site's code is kept.
    Go to https://github.com/signup and create a free account. Send Jacob your username.
    He will invite you to the project; accept the invitation from the email GitHub sends.
-2. **Vercel** — the service that runs the site and your preview link.
-   Jacob will send an invitation by email. Accept it and choose **Continue with GitHub**,
-   which creates your Vercel account. Without it, the preview link will not open.
-3. **Sanity** — where the content lives.
+2. **Sanity** — where the content lives.
    You already have this. Sign in the way you do now.
-4. **Claude** — the assistant that does the building.
+3. **Claude** — the assistant that does the building.
    Go to https://claude.ai and sign up. You need a paid plan that includes Claude Code.
 
-Wait for Jacob to confirm the invitations are sent and accepted before Part 2.
+Wait for Jacob to confirm the GitHub invitation is accepted before Part 2.
 
 ## Part 2: connect Claude to the site (5 minutes, once)
 
@@ -55,9 +52,10 @@ Paste this as your first message, with your own Squarespace address:
 
 Then:
 
-- **Attach screenshots.** Claude often cannot open a Squarespace site directly. Take a
-  screenshot of every page of your design, on a computer and on a phone, and drop them into
-  the conversation. Full-page screenshots are best.
+- **Make sure Claude can see your design.** Claude reads your Squarespace site directly from
+  its address. If the site has a password (trial sites do), give Claude the password or make
+  the site public. If Claude says it cannot reach the site, it will ask you for screenshots
+  instead.
 - **Claude will show you a table** listing each part of your design and what it plans to do:
   reuse a section that exists, restyle one, add an option to one, or build a new one. Read
   it, ask questions, and say yes when it looks right.
@@ -74,8 +72,9 @@ Then:
 | The content editor (Sanity Studio) | add `/studio` |
 | The live site | https://www.wiggelruhm.org |
 
-The preview link asks you to sign in to Vercel the first time. After Claude says it has saved
-a change, give it about two minutes, then refresh.
+The preview link opens without a login, for anyone who has it, so share it only with people
+you want to see the work in progress. After Claude says it has saved a change, give it about
+two minutes, then refresh.
 
 ## How to review
 
