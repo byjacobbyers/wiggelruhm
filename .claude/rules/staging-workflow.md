@@ -3,7 +3,9 @@
 ## Branches
 
 - `main` is the live site. Vercel deploys it to https://www.wiggelruhm.org on every merge.
-  Nobody commits to `main` directly, and only Jacob merges into it.
+  `main` is locked on GitHub: nothing reaches it except a pull request that Jacob has
+  approved. This does not stop the owner going live. It means going live is a request to
+  Jacob, which you prepare.
 - Redesign work lives on three staging branches. Each has a permanent link that always shows
   the latest push to that branch:
 
@@ -46,11 +48,16 @@ There is no staging dataset; do not create one.
 
 ## Launch
 
-When the person says the redesign is ready:
+The owner decides when the redesign is ready; Jacob approves and it goes live. When the
+owner says it is ready, do all of this for him:
 
 1. Finish `qa-and-simplicity.md` and the closing gallery review.
 2. Bring the branch up to date with `main`.
 3. List for Jacob: new and changed sections, any redirects, drafts to publish at launch, and
    anything in the mockup that was deliberately not matched.
-4. Open the pull request to `main` if asked. Jacob reviews and squash-merges; drafts are
-   published right after.
+4. Open the pull request from the staging branch to `main`, with that list as its
+   description, and tell the owner: "I've sent everything to Jacob for a final check. Once
+   he approves, the new design is live within a few minutes." Give him a two-line note to
+   send Jacob with the pull request link.
+5. After Jacob merges, publish the launch drafts with the owner, then check the live site
+   together.
