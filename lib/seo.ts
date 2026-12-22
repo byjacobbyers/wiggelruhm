@@ -16,7 +16,7 @@ export function buildUrl(path?: string): string {
 }
 
 const defaultTitle = 'Wiggelruhm'
-const defaultDescription = 'Wiggelruhm'
+const defaultDescription = 'Wiggelruhm (Wiggle Room) — a community movement space in Denver.'
 const defaultOgImage = `${baseUrl}/opengraph-image.png`
 
 export type SeoType = {
@@ -302,12 +302,14 @@ export function generateOrganizationJsonLd(site: SiteType | null) {
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: 'Wiggelruhm',
+      alternateName: 'Wiggle Room',
       url: baseUrl,
     }
   }
-  // LocalBusiness alongside Organization: the jam has a Google Business Profile
-  // with a fixed address/hours, and priceRange is only valid on LocalBusiness.
-  // (DanceGroup would misdescribe it — that's for performing companies.)
+  // LocalBusiness alongside Organization: the space has a Google Business
+  // Profile with a fixed address/hours, and priceRange is only valid on
+  // LocalBusiness. alternateName carries the common "Wiggle Room" spelling
+  // so searches for it still find the site.
   const org = site.organizationJsonLd
   const logoUrl = org?.logo?.asset?.url
     ? (urlFor(org.logo.asset as Parameters<typeof urlFor>[0]).width(600).height(60).url())
@@ -320,6 +322,7 @@ export function generateOrganizationJsonLd(site: SiteType | null) {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness'],
     name,
+    alternateName: 'Wiggle Room',
     ...(org?.legalName && { legalName: org.legalName }),
     ...(org?.description && { description: org.description }),
     ...(logoUrl && {

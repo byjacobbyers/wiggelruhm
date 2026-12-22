@@ -35,7 +35,7 @@ export const fixtureCta = {
   active: true,
   route: {
     _type: 'route',
-    title: 'Visit the Wiggle Room',
+    title: 'Visit Wiggelruhm',
     linkType: 'external',
     link: 'https://www.wiggelruhm.org',
     blank: true,
