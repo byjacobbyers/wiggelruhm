@@ -255,6 +255,7 @@ export type DividerBlock = {
   _type: "dividerBlock";
   active?: boolean;
   anchor?: string;
+  backgroundColor?: "transparent" | "primary" | "secondary";
   size?: "zero" | "small" | "medium" | "large";
 };
 
@@ -262,6 +263,7 @@ export type SpacerBlock = {
   _type: "spacerBlock";
   active?: boolean;
   anchor?: string;
+  backgroundColor?: "transparent" | "primary" | "secondary";
   size?: "small" | "medium" | "large";
 };
 
@@ -506,9 +508,6 @@ export type Sections = Array<
   | ({
       _key: string;
     } & SplitScrollBlock)
-  | ({
-      _key: string;
-    } & ProblemBlock)
   | ({
       _key: string;
     } & ColumnBlock)
@@ -2078,6 +2077,7 @@ export type EventQueryResult = {
         _type: "dividerBlock";
         active?: boolean;
         anchor?: string;
+        backgroundColor?: "primary" | "secondary" | "transparent";
         size?: "large" | "medium" | "small" | "zero";
       }
     | {
@@ -2546,263 +2546,10 @@ export type EventQueryResult = {
       }
     | {
         _key: string;
-        _type: "problemBlock";
-        active?: boolean;
-        anchor?: string;
-        sectionPadding?: "default" | "none" | "small" | "tiny";
-        backgroundColor?: "primary" | "secondary" | "transparent";
-        content: Array<{
-          children?: Array<{
-            marks?: Array<string>;
-            text?: string;
-            _type: "span";
-            _key: string;
-          }>;
-          style?:
-            | "blockquote"
-            | "display"
-            | "h1"
-            | "h2"
-            | "h3"
-            | "h4"
-            | "large"
-            | "normal"
-            | "small";
-          listItem?: "bullet" | "number";
-          markDefs: Array<{
-            _key: string;
-            _type: "linkWithRoute";
-            linkType:
-              | "anchor"
-              | "email"
-              | "event"
-              | "external"
-              | "file"
-              | "page"
-              | "path"
-              | "telephone";
-            pageRoute: {
-              _type: "page";
-              slug: string;
-            } | null;
-            eventRoute: {
-              _type: "event";
-              slug: string;
-            } | null;
-            fileRoute: {
-              asset: {
-                url: string;
-                originalFilename: string | null;
-              } | null;
-            } | null;
-            route: string | null;
-            anchor: string | null;
-            link: string | null;
-            email: string | null;
-            telephone: string | null;
-            blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
-            trackingId: string | null;
-            ariaLabel: string | null;
-            relAttributes: Array<string> | null;
-            titleAttr: string | null;
-            dataAttributes: Array<{
-              key: string | null;
-              value: string | null;
-              _key: string;
-            }> | null;
-            title: null;
-          }> | null;
-          level?: number;
-          _type: "block";
-          _key: string;
-        }> | null;
-        columns: Array<{
-          image: {
-            alt: string;
-            crop: {
-              _type: "sanity.imageCrop";
-              top: number;
-              bottom: number;
-              left: number;
-              right: number;
-            } | null;
-            hotspot: {
-              x: number;
-              y: number;
-            } | null;
-            asset: {
-              _id: string;
-              url: string;
-              metadata: {
-                dimensions: {
-                  aspectRatio: number;
-                  height: number;
-                  width: number;
-                } | null;
-                lqip: string | null;
-              } | null;
-            } | null;
-          } | null;
-          icon?: "LuClock" | "LuCode" | "LuLayers";
-          content: Array<{
-            children?: Array<{
-              marks?: Array<string>;
-              text?: string;
-              _type: "span";
-              _key: string;
-            }>;
-            style?:
-              | "blockquote"
-              | "display"
-              | "h1"
-              | "h2"
-              | "h3"
-              | "h4"
-              | "large"
-              | "normal"
-              | "small";
-            listItem?: "bullet" | "number";
-            markDefs: Array<{
-              _key: string;
-              _type: "linkWithRoute";
-              linkType:
-                | "anchor"
-                | "email"
-                | "event"
-                | "external"
-                | "file"
-                | "page"
-                | "path"
-                | "telephone";
-              pageRoute: {
-                _type: "page";
-                slug: string;
-              } | null;
-              eventRoute: {
-                _type: "event";
-                slug: string;
-              } | null;
-              fileRoute: {
-                asset: {
-                  url: string;
-                  originalFilename: string | null;
-                } | null;
-              } | null;
-              route: string | null;
-              anchor: string | null;
-              link: string | null;
-              email: string | null;
-              telephone: string | null;
-              blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
-              trackingId: string | null;
-              ariaLabel: string | null;
-              relAttributes: Array<string> | null;
-              titleAttr: string | null;
-              dataAttributes: Array<{
-                key: string | null;
-                value: string | null;
-                _key: string;
-              }> | null;
-              title: null;
-            }> | null;
-            level?: number;
-            _type: "block";
-            _key: string;
-          }>;
-          _key: string;
-        }> | null;
-        excerpt: Array<{
-          children?: Array<{
-            marks?: Array<string>;
-            text?: string;
-            _type: "span";
-            _key: string;
-          }>;
-          style?:
-            | "blockquote"
-            | "display"
-            | "h1"
-            | "h2"
-            | "h3"
-            | "h4"
-            | "large"
-            | "normal"
-            | "small";
-          listItem?: "bullet" | "number";
-          markDefs: Array<{
-            _key: string;
-            _type: "linkWithRoute";
-            linkType:
-              | "anchor"
-              | "email"
-              | "event"
-              | "external"
-              | "file"
-              | "page"
-              | "path"
-              | "telephone";
-            pageRoute: {
-              _type: "page";
-              slug: string;
-            } | null;
-            eventRoute: {
-              _type: "event";
-              slug: string;
-            } | null;
-            fileRoute: {
-              asset: {
-                url: string;
-                originalFilename: string | null;
-              } | null;
-            } | null;
-            route: string | null;
-            anchor: string | null;
-            link: string | null;
-            email: string | null;
-            telephone: string | null;
-            blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
-            trackingId: string | null;
-            ariaLabel: string | null;
-            relAttributes: Array<string> | null;
-            titleAttr: string | null;
-            dataAttributes: Array<{
-              key: string | null;
-              value: string | null;
-              _key: string;
-            }> | null;
-            title: null;
-          }> | null;
-          level?: number;
-          _type: "block";
-          _key: string;
-        }> | null;
-      }
-    | {
-        _key: string;
         _type: "spacerBlock";
         active?: boolean;
         anchor?: string;
+        backgroundColor?: "primary" | "secondary" | "transparent";
         size?: "large" | "medium" | "small";
       }
     | {
@@ -4225,6 +3972,7 @@ export type PageQueryResult = {
         _type: "dividerBlock";
         active?: boolean;
         anchor?: string;
+        backgroundColor?: "primary" | "secondary" | "transparent";
         size?: "large" | "medium" | "small" | "zero";
       }
     | {
@@ -4693,263 +4441,10 @@ export type PageQueryResult = {
       }
     | {
         _key: string;
-        _type: "problemBlock";
-        active?: boolean;
-        anchor?: string;
-        sectionPadding?: "default" | "none" | "small" | "tiny";
-        backgroundColor?: "primary" | "secondary" | "transparent";
-        content: Array<{
-          children?: Array<{
-            marks?: Array<string>;
-            text?: string;
-            _type: "span";
-            _key: string;
-          }>;
-          style?:
-            | "blockquote"
-            | "display"
-            | "h1"
-            | "h2"
-            | "h3"
-            | "h4"
-            | "large"
-            | "normal"
-            | "small";
-          listItem?: "bullet" | "number";
-          markDefs: Array<{
-            _key: string;
-            _type: "linkWithRoute";
-            linkType:
-              | "anchor"
-              | "email"
-              | "event"
-              | "external"
-              | "file"
-              | "page"
-              | "path"
-              | "telephone";
-            pageRoute: {
-              _type: "page";
-              slug: string;
-            } | null;
-            eventRoute: {
-              _type: "event";
-              slug: string;
-            } | null;
-            fileRoute: {
-              asset: {
-                url: string;
-                originalFilename: string | null;
-              } | null;
-            } | null;
-            route: string | null;
-            anchor: string | null;
-            link: string | null;
-            email: string | null;
-            telephone: string | null;
-            blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
-            trackingId: string | null;
-            ariaLabel: string | null;
-            relAttributes: Array<string> | null;
-            titleAttr: string | null;
-            dataAttributes: Array<{
-              key: string | null;
-              value: string | null;
-              _key: string;
-            }> | null;
-            title: null;
-          }> | null;
-          level?: number;
-          _type: "block";
-          _key: string;
-        }> | null;
-        columns: Array<{
-          image: {
-            alt: string;
-            crop: {
-              _type: "sanity.imageCrop";
-              top: number;
-              bottom: number;
-              left: number;
-              right: number;
-            } | null;
-            hotspot: {
-              x: number;
-              y: number;
-            } | null;
-            asset: {
-              _id: string;
-              url: string;
-              metadata: {
-                dimensions: {
-                  aspectRatio: number;
-                  height: number;
-                  width: number;
-                } | null;
-                lqip: string | null;
-              } | null;
-            } | null;
-          } | null;
-          icon?: "LuClock" | "LuCode" | "LuLayers";
-          content: Array<{
-            children?: Array<{
-              marks?: Array<string>;
-              text?: string;
-              _type: "span";
-              _key: string;
-            }>;
-            style?:
-              | "blockquote"
-              | "display"
-              | "h1"
-              | "h2"
-              | "h3"
-              | "h4"
-              | "large"
-              | "normal"
-              | "small";
-            listItem?: "bullet" | "number";
-            markDefs: Array<{
-              _key: string;
-              _type: "linkWithRoute";
-              linkType:
-                | "anchor"
-                | "email"
-                | "event"
-                | "external"
-                | "file"
-                | "page"
-                | "path"
-                | "telephone";
-              pageRoute: {
-                _type: "page";
-                slug: string;
-              } | null;
-              eventRoute: {
-                _type: "event";
-                slug: string;
-              } | null;
-              fileRoute: {
-                asset: {
-                  url: string;
-                  originalFilename: string | null;
-                } | null;
-              } | null;
-              route: string | null;
-              anchor: string | null;
-              link: string | null;
-              email: string | null;
-              telephone: string | null;
-              blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
-              trackingId: string | null;
-              ariaLabel: string | null;
-              relAttributes: Array<string> | null;
-              titleAttr: string | null;
-              dataAttributes: Array<{
-                key: string | null;
-                value: string | null;
-                _key: string;
-              }> | null;
-              title: null;
-            }> | null;
-            level?: number;
-            _type: "block";
-            _key: string;
-          }>;
-          _key: string;
-        }> | null;
-        excerpt: Array<{
-          children?: Array<{
-            marks?: Array<string>;
-            text?: string;
-            _type: "span";
-            _key: string;
-          }>;
-          style?:
-            | "blockquote"
-            | "display"
-            | "h1"
-            | "h2"
-            | "h3"
-            | "h4"
-            | "large"
-            | "normal"
-            | "small";
-          listItem?: "bullet" | "number";
-          markDefs: Array<{
-            _key: string;
-            _type: "linkWithRoute";
-            linkType:
-              | "anchor"
-              | "email"
-              | "event"
-              | "external"
-              | "file"
-              | "page"
-              | "path"
-              | "telephone";
-            pageRoute: {
-              _type: "page";
-              slug: string;
-            } | null;
-            eventRoute: {
-              _type: "event";
-              slug: string;
-            } | null;
-            fileRoute: {
-              asset: {
-                url: string;
-                originalFilename: string | null;
-              } | null;
-            } | null;
-            route: string | null;
-            anchor: string | null;
-            link: string | null;
-            email: string | null;
-            telephone: string | null;
-            blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
-            trackingId: string | null;
-            ariaLabel: string | null;
-            relAttributes: Array<string> | null;
-            titleAttr: string | null;
-            dataAttributes: Array<{
-              key: string | null;
-              value: string | null;
-              _key: string;
-            }> | null;
-            title: null;
-          }> | null;
-          level?: number;
-          _type: "block";
-          _key: string;
-        }> | null;
-      }
-    | {
-        _key: string;
         _type: "spacerBlock";
         active?: boolean;
         anchor?: string;
+        backgroundColor?: "primary" | "secondary" | "transparent";
         size?: "large" | "medium" | "small";
       }
     | {

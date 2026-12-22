@@ -148,7 +148,7 @@ export default function FormBlock({
       <div className="container flex flex-col justify-center">
         <div className="w-full max-w-2xl mx-auto">
           {content ? (
-            <div className="content">
+            <div className={cn('content', bg === 'primary' && 'text-primary-foreground')}>
               <SimpleText content={content} />
             </div>
           ) : null}
