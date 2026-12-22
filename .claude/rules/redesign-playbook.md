@@ -1,0 +1,71 @@
+# Redesign playbook
+
+Use this when someone brings a mockup (a Squarespace site, screenshots, a Figma file) and asks
+for the site to look like it.
+
+The goal: the site looks and feels like the mockup and is built like the current site. The
+mockup decides the look. This repo decides the structure. When the two pull apart, keep the
+structure, get as close to the look as it allows, and say what differs.
+
+## 1. Read the mockup before writing code
+
+Look at every page of the mockup at phone and desktop widths. If the Squarespace URL cannot be
+opened from here, ask for screenshots of each page instead of guessing. Write down:
+
+- Colours: page background, text, main brand colour, second colour, borders, muted text,
+  button fill and button text.
+- Type: heading and body fonts, sizes per heading level and body, weights, letter spacing.
+- Shape: corner radius, shadows, spacing rhythm, content width.
+- Header, footer and navigation layout.
+- Every distinct section, page by page, in order.
+
+## 2. Map every mockup section, and get a yes
+
+Show the person this table before building. One row per distinct mockup section, decided with
+the order in `prefer-existing-sections.md`:
+
+| Mockup section | Closest existing block | Reuse / Restyle / Extend / New | What changes |
+| -------------- | ---------------------- | ------------------------------ | ------------ |
+
+A "New" row needs a sentence saying why no existing block could be extended. Their approval
+of the table is the permission to build it.
+
+## 3. Build in this order
+
+1. Tokens, then every other place the palette lives (`tokens-and-styling.md`). Most of a
+   redesign happens here. Check `/design`.
+2. Shared primitives in `components/ui/` and the `.content` typography. Check
+   `/design/components`.
+3. Header, footer and navigation, in place: same components, same Sanity navigation
+   documents.
+4. Existing sections, restyled or extended, one at a time. Check each at `/design/sections`.
+5. New sections, one at a time (`new-section-checklist.md`).
+6. Section choices on real pages, in Sanity (`staging-workflow.md`).
+
+Push after each step so the staging link shows it, and send the gallery reminder from
+`design-gallery-registry.md` whenever sections changed.
+
+## 4. What a redesign must not change
+
+These keep search rankings and keep the site familiar to maintain.
+
+- **URLs.** Every page and event keeps its slug. If one truly has to move, add a permanent
+  redirect in `next.config.ts` in the same change and tell Jacob.
+- **The content model.** No new document types, no renamed or removed fields or block types,
+  no second page-builder.
+- **Content.** The redesign is about looks. Existing copy, images and page structure in
+  Sanity stay as they are unless the person asks for a specific content change.
+- **Headings.** One `h1` per page, levels in order. Big text comes from a style, not from a
+  heading level it has not earned.
+- **SEO and AI plumbing.** Metadata, Open Graph images, organization JSON-LD, sitemap,
+  robots, `.md` twins, `/llms.txt`, `/llms-full.txt`.
+- **Real text stays real text.** Nothing baked into images. Images keep alt text.
+- **Section backgrounds** stay `transparent | primary | secondary`. A mockup with more
+  surface colours is mapped onto these three.
+- **File layout and naming.** A new section looks like its neighbours.
+- **Nothing from Squarespace itself.** Copy the look, not its markup, class names, scripts or
+  image URLs. Images go into Sanity.
+
+## 5. Finish
+
+`qa-and-simplicity.md`, then the closing gallery review in `design-gallery-registry.md`.

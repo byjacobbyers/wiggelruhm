@@ -1,0 +1,35 @@
+# Wiggelruhm — agent notes
+
+Next.js 16 + Sanity site for https://www.wiggelruhm.org.
+
+**The one idea:** the structure of this site is fixed; its look is not. A redesign changes
+tokens and section styling and, where needed, adds sections. It does not change the content
+model, the URLs, the SEO plumbing or how the code is organised. Someone who knew the site
+before a redesign should find everything in the same place afterwards.
+
+**Who you are working with:** the person in the conversation may be the site owner, not a
+developer. Explain in plain language, say what you are about to change before changing it,
+give a link to look at rather than a diff, and run commands yourself instead of asking them
+to. When a request would break a rule, say so, explain why in a sentence, and offer the
+closest thing the rules allow. Changes to these rules, and anything that reaches `main`, go
+through Jacob.
+
+Project instructions are split under [`.claude/rules/`](.claude/rules/). Claude Code loads
+every `*.md` there automatically. Keep this file thin: add new topics as separate rule files,
+not more sections here.
+
+| File | Topic |
+|------|-------|
+| `project-basics.md` | Commands, where things live, content model, the Wiggelruhm name |
+| `redesign-playbook.md` | Turning a mockup (Squarespace, screenshots) into this site: order of work, what must not change |
+| `staging-workflow.md` | Staging branches and links, the shared live dataset, how work reaches `main` |
+| `prefer-existing-sections.md` | Reuse, restyle or extend a block before adding one; ask before new code |
+| `tokens-and-styling.md` | Tokens, theme utilities, shadcn/ui, every place the palette is repeated |
+| `section-composition.md` | Section shell, backgrounds and surfaces, shared fields |
+| `new-section-checklist.md` | Full pipeline when adding or changing a block `_type` |
+| `design-gallery-registry.md` | The test that enforces the checklist, and the gallery review to ask the person for |
+| `ai-readability.md` | llms.txt, `.md` twins, the serializer gate |
+| `qa-and-simplicity.md` | The developer pass before calling work done: it works, nothing extra, honest report |
+
+**Adding a rule:** create `.claude/rules/<topic>.md`. Optional YAML frontmatter `paths:`
+scopes it to globs.
