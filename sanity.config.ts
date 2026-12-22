@@ -13,6 +13,10 @@ import {muxInput} from 'sanity-plugin-mux-input'
 import {media} from 'sanity-plugin-media'
 
 import {apiVersion, dataset, projectId} from './sanity/env'
+import {
+  browseSectionGalleryAction,
+  SECTION_DOC_TYPES,
+} from './sanity/actions/browse-section-gallery-action'
 import {schema} from './sanity/schemas'
 import {structure} from './sanity/structure'
 import {getPublicSiteUrl} from './lib/site-url'
@@ -65,6 +69,10 @@ export default defineConfig({
       : []),
   ],
   document: {
+    actions: (prev, context) =>
+      SECTION_DOC_TYPES.has(context.schemaType)
+        ? [...prev, browseSectionGalleryAction]
+        : prev,
     newDocumentOptions: (prev, { creationContext }) => {
       if (creationContext.type === 'global') {
         return prev.filter((template) => GLOBAL_NEW_DOCUMENT_TYPES.has(template.templateId))
