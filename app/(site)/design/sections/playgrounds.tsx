@@ -11,7 +11,6 @@ import FaqBlock from '@/components/faq-block'
 import FormBlock from '@/components/form-block'
 import GalleryBlock from '@/components/gallery-block'
 import HeroBlock from '@/components/hero-block'
-import ProblemBlock from '@/components/problem-block'
 import ImageBlock from '@/components/image-block'
 import SpacerBlock from '@/components/spacer-block'
 import SplitScrollBlock from '@/components/split-scroll-block'
@@ -633,7 +632,7 @@ export function EmbedPlayground() {
 }
 
 export function SpacerPlayground() {
-  const [values, onChange] = useVariantState({ size: 'medium' })
+  const [values, onChange] = useVariantState({ size: 'medium', backgroundColor: 'transparent' })
 
   const groups: ControlGroup[] = [
     {
@@ -645,6 +644,7 @@ export function SpacerPlayground() {
         { value: 'large', label: 'Large' },
       ],
     },
+    BG_GROUP,
   ]
 
   return (
@@ -656,14 +656,14 @@ export function SpacerPlayground() {
     >
       <SectionControls groups={groups} values={values} onChange={onChange} />
       <CtaLocationProvider value="spacerBlock">
-        <SpacerBlock size={values.size} />
+        <SpacerBlock size={values.size} backgroundColor={values.backgroundColor as SectionBackgroundColor} />
       </CtaLocationProvider>
     </SectionChrome>
   )
 }
 
 export function DividerPlayground() {
-  const [values, onChange] = useVariantState({ size: 'medium' })
+  const [values, onChange] = useVariantState({ backgroundColor: 'transparent', size: 'medium' })
 
   const groups: ControlGroup[] = [
     {
@@ -676,13 +676,14 @@ export function DividerPlayground() {
         { value: 'large', label: 'Large' },
       ],
     },
+    BG_GROUP,
   ]
 
   return (
     <SectionChrome id="divider" title="Divider" type="dividerBlock" note={values.size}>
       <SectionControls groups={groups} values={values} onChange={onChange} />
       <CtaLocationProvider value="dividerBlock">
-        <DividerBlock size={values.size} />
+        <DividerBlock size={values.size} backgroundColor={values.backgroundColor as SectionBackgroundColor} />
       </CtaLocationProvider>
     </SectionChrome>
   )
@@ -691,30 +692,3 @@ export function DividerPlayground() {
 
 
 
-export function ProblemPlayground() {
-  const [values, onChange] = useVariantState({ backgroundColor: 'transparent' })
-
-  return (
-    <SectionChrome
-      id="problems"
-      title="Problems"
-      type="problemBlock"
-      note={values.backgroundColor}
-    >
-      <SectionControls groups={[BG_GROUP]} values={values} onChange={onChange} />
-      <ProblemBlock
-        componentIndex={15}
-        backgroundColor={values.backgroundColor as SectionBackgroundColor}
-        content={ptBlocks([
-          { text: 'Why a commons?', style: 'h2' },
-          { text: 'Space in the city is scarce, and movement practices need room to grow.' },
-        ])}
-        columns={[
-          { _key: 'c1', icon: 'LuClock', content: pt('Rehearsal hours are hard to find and harder to afford.', 'normal', 'p1') },
-          { _key: 'c2', icon: 'LuLayers', content: pt('Communities stay siloed without a shared home.', 'normal', 'p2') },
-          { _key: 'c3', icon: 'LuCode', content: pt('Organizers burn out doing logistics alone.', 'normal', 'p3') },
-        ]}
-      />
-    </SectionChrome>
-  )
-}

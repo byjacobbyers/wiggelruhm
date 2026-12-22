@@ -28,7 +28,6 @@ const SECTIONS = [
   ['embed', 'embedBlock'],
   ['spacer', 'spacerBlock'],
   ['divider', 'dividerBlock'],
-  ['problems', 'problemBlock'],
 ]
 
 async function main() {

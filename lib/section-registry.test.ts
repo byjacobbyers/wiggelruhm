@@ -36,9 +36,9 @@ const markdownSkipped = all(
 
 describe('section registry', () => {
   it('has at least the blocks this test was written against', () => {
-    // postsBlock and teamMemberBlock are retired from the insert menu; their
-    // types stay registered. Raise this floor when blocks are added.
-    expect(insertMenu.length).toBeGreaterThanOrEqual(16)
+    // problemBlock is retired from the insert menu; its type stays
+    // registered. Raise this floor when blocks are added.
+    expect(insertMenu.length).toBeGreaterThanOrEqual(15)
   })
 
   it.each(insertMenu)('%s is fully registered', (type) => {

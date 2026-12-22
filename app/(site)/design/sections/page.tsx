@@ -9,7 +9,6 @@ import {
   FormPlayground,
   GalleryPlayground,
   HeroPlayground,
-  ProblemPlayground,
   ImagePlayground,
   SpacerPlayground,
   SplitScrollPlayground,
@@ -33,7 +32,6 @@ const NAV = [
   { href: '#embed', label: 'Embed' },
   { href: '#spacer', label: 'Spacer' },
   { href: '#divider', label: 'Divider' },
-  { href: '#problems', label: 'Problems' },
 ] as const
 
 export default function DesignSectionsPage() {
@@ -73,7 +71,6 @@ export default function DesignSectionsPage() {
       <EmbedPlayground />
       <SpacerPlayground />
       <DividerPlayground />
-      <ProblemPlayground />
     </div>
   )
 }
