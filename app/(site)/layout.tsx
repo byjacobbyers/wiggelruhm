@@ -116,7 +116,7 @@ export default async function SiteLayout({
             <Header navigation={headerNav} />
           </div>
           <div className="flex min-h-0 flex-1 flex-col">
-            <Template>
+            <Template className="flex min-h-0 flex-1 flex-col">
               {children}
               <SanityLive />
               {isEnabled && <VisualEditing zIndex={999999} />}

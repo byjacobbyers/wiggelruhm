@@ -43,7 +43,7 @@ export default defineType({
           { title: 'Series', value: 'series' },
           { title: 'Workshop', value: 'workshop' },
           { title: 'Open Gym', value: 'openGym' },
-          { title: 'One-off Event', value: 'oneOff' },
+          { title: 'Special Event', value: 'oneOff' },
         ],
         layout: 'radio',
       },
