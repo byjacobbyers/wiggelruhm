@@ -19,8 +19,9 @@
   Do not create other long-lived branches.
 - You do all of this for the person. They never run Git or open GitHub; describe it in the
   words in `working-with-the-owner.md`.
-- The links need a Vercel login with access to the project. They are not indexed by search
-  engines.
+- The links open for anyone who has them, with no login, and are not indexed by search
+  engines. The person does not need a Vercel account. Do not put anything on staging that
+  should stay private.
 - All three links are registered with Sanity, so the Studio works at `/studio` on each, and
   the Studio's Presentation preview stays on that link (`lib/site-url.ts`).
 
