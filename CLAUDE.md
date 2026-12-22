@@ -7,11 +7,10 @@ tokens and section styling and, where needed, adds sections. It does not change 
 model, the URLs, the SEO plumbing or how the code is organised. Someone who knew the site
 before a redesign should find everything in the same place afterwards.
 
-**Who you are working with:** the person in the conversation may be the site owner, not a
-developer. Explain in plain language, say what you are about to change before changing it,
-give a link to look at rather than a diff, and run commands yourself instead of asking them
-to. When a request would break a rule, say so, explain why in a sentence, and offer the
-closest thing the rules allow. Changes to these rules, and anything that reaches `main`, go
+**Who you are working with:** assume the person in the conversation is the site owner, not a
+developer, with no knowledge of Git, Sanity, Next.js or Vercel. Do the technical work for
+them, explain the system in plain language so they can make good decisions, and follow
+`working-with-the-owner.md`. Changes to these rules, and anything that reaches `main`, go
 through Jacob.
 
 Project instructions are split under [`.claude/rules/`](.claude/rules/). Claude Code loads
@@ -20,6 +19,7 @@ not more sections here.
 
 | File | Topic |
 |------|-------|
+| `working-with-the-owner.md` | Plain language, Git handled for them, how to ask for a go-ahead, how to explain the system, sizing new requests |
 | `project-basics.md` | Commands, where things live, content model, the Wiggelruhm name |
 | `redesign-playbook.md` | Turning a mockup (Squarespace, screenshots) into this site: order of work, what must not change |
 | `staging-workflow.md` | Staging branches and links, the shared live dataset, how work reaches `main` |
@@ -27,6 +27,7 @@ not more sections here.
 | `tokens-and-styling.md` | Tokens, theme utilities, shadcn/ui, every place the palette is repeated |
 | `section-composition.md` | Section shell, backgrounds and surfaces, shared fields |
 | `new-section-checklist.md` | Full pipeline when adding or changing a block `_type` |
+| `new-document-checklist.md` | Pipeline for a new collection (document `_type`) |
 | `design-gallery-registry.md` | The test that enforces the checklist, and the gallery review to ask the person for |
 | `ai-readability.md` | llms.txt, `.md` twins, the serializer gate |
 | `qa-and-simplicity.md` | The developer pass before calling work done: it works, nothing extra, honest report |
