@@ -12,7 +12,7 @@ const OG_EVENT_TYPE_LABELS: Record<string, string> = {
   series: 'Series',
   workshop: 'Workshop',
   openGym: 'Open Gym',
-  oneOff: 'Event',
+  oneOff: 'Special Event',
 }
 
 export type OgRouteDoc = {

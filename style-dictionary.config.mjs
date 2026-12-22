@@ -56,6 +56,16 @@ ${root}
 ${dark}
 }
 
+/* A primary section always renders the base palette, even when it is
+   nested inside a secondary page surface that remaps these variables. */
+html:not(.dark) [data-surface='primary'] {
+${light}
+}
+
+html.dark [data-surface='primary'] {
+${dark}
+}
+
 /* Print always uses the light palette, whatever the on-screen theme. */
 @media print {
   :root,

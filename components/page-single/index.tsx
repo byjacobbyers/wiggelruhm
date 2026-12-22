@@ -15,7 +15,7 @@ export default function Page({ page }: PageSingleProps) {
   return (
     <div
       className={cn(
-        'relative flex w-full min-h-screen flex-col items-center bg-background text-foreground'
+        'relative flex w-full flex-1 flex-col items-center bg-background text-foreground'
       )}
     >
       <main

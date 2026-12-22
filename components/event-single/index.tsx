@@ -16,13 +16,13 @@ const EVENT_TYPE_LABELS: Record<string, string> = {
   series: 'Series',
   workshop: 'Workshop',
   openGym: 'Open Gym',
-  oneOff: 'Event',
+  oneOff: 'Special Event',
 }
 
 export default function EventSingle({ event }: EventSingleProps) {
   if (!event) {
     return (
-      <article className="flex min-h-screen flex-col items-center gap-y-24 pb-12">
+      <article className="flex w-full flex-1 flex-col items-center gap-y-24 pb-12">
         <div className="container text-center">
           <p className="text-lg text-muted-foreground">Event not found</p>
         </div>
@@ -45,7 +45,7 @@ export default function EventSingle({ event }: EventSingleProps) {
   const typeLabel = eventType ? EVENT_TYPE_LABELS[eventType] : null
 
   return (
-    <article className="flex min-h-screen flex-col items-center gap-y-24 pb-12">
+    <article className="flex w-full flex-1 flex-col items-center gap-y-24 pb-12">
       {showPrintButton || showCopyForAiButton ? (
         <div className="container flex w-full justify-end gap-3 px-5 pt-6 -mb-16 print:hidden">
           {showPrintButton ? <PrintButton /> : null}
