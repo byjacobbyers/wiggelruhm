@@ -20,16 +20,17 @@ it before anything reaches the live site.
 
 ## Part 1: accounts (about 20 minutes, once)
 
-You need four accounts. Use the same email address for all of them, and send Jacob that email
-address and your GitHub username when you are done with step 1.
+You need four accounts, and you already have one of them (Sanity). Send Jacob your GitHub
+username and the email address you used when you are done with step 1.
 
 1. **GitHub** — where the site's code is kept.
    Go to https://github.com/signup and create a free account. Send Jacob your username.
    He will invite you to the project; accept the invitation from the email GitHub sends.
 2. **Vercel** — the service that runs the site and your preview link.
-   Jacob will send an invitation. Accept it and sign in with **Continue with GitHub**.
+   Jacob will send an invitation by email. Accept it and choose **Continue with GitHub**,
+   which creates your Vercel account. Without it, the preview link will not open.
 3. **Sanity** — where the content lives.
-   Jacob will send an invitation. Accept it and sign in with the same GitHub account.
+   You already have this. Sign in the way you do now.
 4. **Claude** — the assistant that does the building.
    Go to https://claude.ai and sign up. You need a paid plan that includes Claude Code.
 
