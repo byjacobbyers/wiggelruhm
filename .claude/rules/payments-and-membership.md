@@ -18,10 +18,10 @@ Explain the options in plain words and recommend the first that meets his need.
 2. **Checkout built into the site.** The site creates the checkout itself and hears back
    from Stripe when someone pays. Needed only when the site must react to a payment (a
    custom thank-you flow, recording members somewhere). Needs secret keys and a webhook,
-   which are Jacob's to set up.
+   which only Jacob can add (see Hard rules).
 3. **Members-only content.** Logins, accounts and pages that only paying members can see.
-   This is a large feature, not a section. Explain that plainly and take it to Jacob before
-   building anything.
+   This is a large feature, not a section. Explain that plainly, with what it costs to build and
+   run, and bring Jacob in before building anything.
 
 Before choosing, ask what a member gets: if it is a recurring contribution and nothing on
 the site changes for members, option 1 is the whole job.
@@ -60,8 +60,9 @@ Guide one step at a time and wait for him to say each is done:
   sets.
 - The site never sees, collects or stores card details. Card entry happens on Stripe.
 - Test mode until launch. The preview shares live content, so keep the pricing section as an
-  unpublished draft, or with test links, until Jacob launches (`staging-workflow.md`).
+  unpublished draft, or with test links, until launch (`staging-workflow.md`).
 - Refund, cancellation and tax wording are the owner's decisions. Ask; do not invent policy.
   Suggest he confirms tax and nonprofit questions with whoever does the organisation's
   books.
-- Tell Jacob before anything beyond option 1.
+- Options 2 and 3 need Jacob, because the owner has no access to Vercel. Option 1 needs
+  nobody but the owner.

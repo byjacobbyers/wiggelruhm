@@ -63,7 +63,7 @@ Then a second table, for what the mockup does that this site cannot do yet:
 Size each row with "When they ask for something new" in `working-with-the-owner.md`:
 content, a section, a collection, or a tool. Explain each in plain words so the owner
 understands what he is choosing, guide him through building all of it, and include the
-table in the hand-off to Jacob. Pricing or membership follows `payments-and-membership.md`.
+table in the launch summary. Pricing or membership follows `payments-and-membership.md`.
 Nothing the mockup has should be silently dropped: build it, or list it as not built and
 say why.
 
@@ -89,7 +89,7 @@ Push after each step so the staging link shows it, and send the gallery reminder
 These keep search rankings and keep the site familiar to maintain.
 
 - **URLs.** Every page and event keeps its slug. If one truly has to move, add a permanent
-  redirect in `next.config.ts` in the same change and tell Jacob.
+  redirect in `next.config.ts` in the same change and list it in the launch summary.
 - **The content model that exists.** No renamed or removed fields or block types, no second
   page-builder. New collections the mockup needs are added alongside, following
   `new-document-checklist.md`.

@@ -32,7 +32,7 @@
 - Pages and events have `showPrintButton` and `showCopyForAiButton` toggles.
 - The contact form posts to `/api/contact` (honeypots, required "not a business pitch"
   checkbox, recipients from the Vercel env `CONTACT_FORM_RECIPIENT_EMAIL`).
-- A new document type is added only when a smaller route will not do, and Jacob is told.
+- A new document type is added only when a smaller route will not do.
   See `working-with-the-owner.md` and `new-document-checklist.md`.
 
 ## The name
