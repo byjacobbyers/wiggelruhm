@@ -27,7 +27,8 @@ React component. For a block `fooBlock`:
 11. **Typegen** — `pnpm typegen`, commit `schema.json` and `sanity.types.ts`.
 12. Raise the block-count floor in `lib/section-registry.test.ts`.
 
-**Enforced:** see `design-gallery-registry.md`.
+**Enforced:** see `design-gallery-registry.md`. The thumbnail from step 9 is what editors see
+in the Studio's add-section menu, so a block without one shows as a blank tile.
 
 ## Changing an existing block
 
