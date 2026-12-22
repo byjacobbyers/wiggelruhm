@@ -139,7 +139,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const siteTitle = (site as SiteForSend)?.title?.trim() || 'Denver Contact Jam'
+    const siteTitle = (site as SiteForSend)?.title?.trim() || 'Wiggelruhm'
     const fromEnv = process.env.CONTACT_FORM_FROM_EMAIL?.trim()
     const sanityFrom = inboxFromSite(site as SiteForSend)
     const fromEmail =

@@ -128,9 +128,9 @@ export default function DesignPage() {
           <div className="content">
             <h1 className="display">A Living Commons for Movement.</h1>
             <p className="lead">
-              Classes, jams, workshops and gatherings at the Wiggle Room in Denver.
+              Classes, jams, workshops and gatherings at Wiggelruhm in Denver.
             </p>
-            <h2>What to expect at the Wiggle Room</h2>
+            <h2>What to expect at Wiggelruhm</h2>
             <p>Open floor, shared hosting, and a community that moves with care.</p>
             <ul>
               <li>No experience required for most events.</li>
@@ -210,14 +210,14 @@ export default function DesignPage() {
           <div>
             <div className="mb-2 font-mono text-xs text-muted-foreground">--tracking-normal</div>
             <p className="text-h3" style={{ letterSpacing: 'var(--tracking-normal)' }}>
-              Denver Contact Jam
+              Wiggelruhm
             </p>
           </div>
           <div>
             <div className="mb-2 font-mono text-xs text-muted-foreground">
               --type-display-letter-spacing (display)
             </div>
-            <p className="text-display">Denver Contact Jam</p>
+            <p className="text-display">Wiggelruhm</p>
           </div>
         </div>
       </section>

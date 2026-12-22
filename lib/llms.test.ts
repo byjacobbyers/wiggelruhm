@@ -109,7 +109,7 @@ describe('documentToMarkdown', () => {
 describe('buildLlmsIndex', () => {
   it('orders pages by navigation and lists events and articles', () => {
     const md = buildLlmsIndex({
-      site: { name: 'Denver Contact Jam', summary: 'Contact improvisation in Denver.' },
+      site: { name: 'Wiggelruhm', summary: 'A community movement space in Denver.' },
       nav: [{ slug: 'about', description: 'Who we are.' }],
       pages: [
         { slug: 'home', title: 'Home', description: 'Jam with us.' },
@@ -119,7 +119,7 @@ describe('buildLlmsIndex', () => {
       events: [{ slug: 'summer-jam', title: 'Summer Jam', startDate: '2026-07-10' }],
       posts: [{ slug: 'falling-well', title: 'Falling well', excerpt: 'On safe falling.' }],
     })
-    expect(md).toContain('# Denver Contact Jam\n\n> Contact improvisation in Denver.')
+    expect(md).toContain('# Wiggelruhm\n\n> A community movement space in Denver.')
     expect(md).toContain(`## Pages\n\n- [Home](${B}/index.md): Jam with us.`)
     expect(md).toContain(`- [About](${B}/about.md): Who we are.`)
     expect(md).toContain(`## More\n\n- [FAQ](${B}/faq.md): Answers.`)
