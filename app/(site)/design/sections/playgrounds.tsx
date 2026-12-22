@@ -635,6 +635,7 @@ export function SpacerPlayground() {
   const [values, onChange] = useVariantState({ size: 'medium', backgroundColor: 'transparent' })
 
   const groups: ControlGroup[] = [
+    BG_GROUP,
     {
       key: 'size',
       label: 'Size',
@@ -644,7 +645,6 @@ export function SpacerPlayground() {
         { value: 'large', label: 'Large' },
       ],
     },
-    BG_GROUP,
   ]
 
   return (
@@ -666,6 +666,7 @@ export function DividerPlayground() {
   const [values, onChange] = useVariantState({ backgroundColor: 'transparent', size: 'medium' })
 
   const groups: ControlGroup[] = [
+    BG_GROUP,
     {
       key: 'size',
       label: 'Size',
@@ -676,7 +677,6 @@ export function DividerPlayground() {
         { value: 'large', label: 'Large' },
       ],
     },
-    BG_GROUP,
   ]
 
   return (
