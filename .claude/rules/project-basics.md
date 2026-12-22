@@ -32,7 +32,8 @@
 - Pages and events have `showPrintButton` and `showCopyForAiButton` toggles.
 - The contact form posts to `/api/contact` (honeypots, required "not a business pitch"
   checkbox, recipients from the Vercel env `CONTACT_FORM_RECIPIENT_EMAIL`).
-- No new document types without Jacob. New needs are met with a section option or a section.
+- A new document type is a last resort and Jacob hears about it first. See
+  `working-with-the-owner.md` and `new-document-checklist.md`.
 
 ## The name
 
