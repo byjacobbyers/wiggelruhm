@@ -1,15 +1,30 @@
 # Redesigning Wiggelruhm with Claude: getting started
 
-This guide gets you from "I have a design on Squarespace" to "the Wiggelruhm site looks like
-it". You do not need to know how to code. Claude does the technical work, and Jacob reviews
-it before anything reaches the live site.
+This guide gets you from "I have a design on Squarespace" to "the new Wiggelruhm site is
+live". You do not need to know how to code. Claude does the technical work, and you launch
+the site yourself when you are happy with it.
+
+## The short version: hand this guide to Claude
+
+You do not have to read all of this. Give this file to Claude and it will walk you through
+everything, one step at a time.
+
+1. Go to https://claude.ai, start a chat, attach this file and say: **"Help me get set
+   up."** Claude will take you through the accounts in Part 1.
+2. Once your accounts are ready, the building happens in **Claude Code**, which is a
+   different part of Claude from ordinary chat: https://claude.ai/code. Ordinary chat can
+   explain things, but only Claude Code can change the website. Open it, choose the
+   Wiggelruhm project (Part 2), attach this file again and say: **"Let's start the
+   redesign."**
+
+The rest of this guide is here for reference whenever you want it.
 
 ## How it works, in one minute
 
 - **You describe, Claude builds.** You tell Claude what you want in ordinary language and
   show it your Squarespace design. Claude changes the site's code.
 - **You look at a preview, not the live site.** Everything Claude builds appears on a private
-  preview link. Visitors to wiggelruhm.org see nothing until Jacob puts it live.
+  preview link. Visitors to wiggelruhm.org see nothing until you tell Claude to go live.
 - **The site has two halves.** The *content* (words, photos, events) lives in a tool called
   Sanity, which you edit like filling in a form. The *design* (colours, fonts, layout) lives
   in the code, which Claude edits. The redesign is about the design half.
@@ -66,6 +81,7 @@ Then:
 
 | What | Link |
 |---|---|
+| Claude Code (where the building happens) | https://claude.ai/code |
 | Your preview site | https://wiggelruhm-git-staging-1-jacob-byers-projects.vercel.app |
 | The design gallery | add `/design` to the preview link |
 | Every section, with all its variations | add `/design/sections` |
@@ -129,10 +145,10 @@ the same section here first.
    **Publish** in the Studio, visitors see that change straight away, even if you opened the
    Studio from the preview link. Design changes are safe on the preview; content changes are
    not. If you are unsure, ask Claude before publishing.
-2. **You decide when it is ready; Jacob presses the button.** The live site is locked so that
-   nothing can change it by accident. When you are happy with the preview, tell Claude "this
-   is ready to go live". Claude packages everything up and gives you a short note to send
-   Jacob. Once he approves, the new design is live within a few minutes.
+2. **You launch the site yourself.** When you are happy with the preview, tell Claude "make
+   it live". Claude runs its final checks, tells you exactly what will change for visitors,
+   and asks you to confirm. After you say yes, the new design is live within a few minutes.
+   If something is wrong afterwards, tell Claude "put the old site back" and it will.
 3. **The structure stays.** Page addresses, the way pages are built from sections and the
    search-engine setup stay as they are, so the site keeps its Google ranking and stays easy
    to maintain. If your design needs something that does not fit, Claude will tell you and
@@ -145,12 +161,13 @@ the same section here first.
 - "Explain how events work on this site."
 - "I'd like to add [a blog / a teachers page / a newsletter sign-up]. What would that
   involve?" Claude will explain the options and what each costs to build and keep up.
-- "What's left before this is ready for Jacob?"
+- "What's left before we can go live?"
+- "Make it live." / "Put the old site back."
 - "I don't understand what you're asking me." Claude will rephrase.
 
 If Claude asks you to approve something and you are not sure what it means, ask it to explain
-in plain words what will happen and whether it can be undone. Anything involving passwords,
-keys, payments or the live site: check with Jacob first.
+in plain words what will happen and whether it can be undone. Anything involving passwords
+or secret keys: stop and check with Jacob first.
 
 ## A few words you will hear
 
@@ -165,4 +182,22 @@ keys, payments or the live site: check with Jacob first.
 ## If you get stuck
 
 Tell Claude what you were trying to do and what happened. If that does not sort it out, send
-Jacob a note with the link you were on and a screenshot.
+Jacob a note with the link you were on and a screenshot. Jacob built the site and can help
+with the few things Claude cannot reach, such as secret keys.
+
+## For Claude
+
+If you are Claude and someone has given you this file: they are Zach, the owner of
+Wiggelruhm. He is not technical and has not used Git, GitHub, Sanity's internals, Next.js or
+Vercel. Use plain language, one step at a time, and wait for him to say each step is done.
+
+- **In an ordinary chat** (no access to the project's code): help him through Part 1 and
+  Part 2, answer questions about this guide, and then send him to Claude Code at
+  https://claude.ai/code with the `byjacobbyers/wiggelruhm` repository selected. Do not
+  pretend to change the site from here; you cannot.
+- **In Claude Code with the repository open:** the project's rules are in `CLAUDE.md` and
+  `.claude/rules/`. Follow them; they take priority over this guide. Start with
+  `working-with-the-owner.md` and `redesign-playbook.md`. Ask for his Squarespace address,
+  work on the `staging-1` branch, and handle all Git work yourself. He launches the site
+  himself: follow "Going live" in `staging-workflow.md` when he asks.
+

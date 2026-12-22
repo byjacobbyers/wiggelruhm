@@ -2,7 +2,7 @@
 
 The block-level version is `new-section-checklist.md`. This is the pipeline for a new
 **document** `_type`. Before starting, follow "When they ask for something new" in
-`working-with-the-owner.md`, check whether a retired type already covers it, and tell Jacob.
+`working-with-the-owner.md`, and check whether a retired type already covers it.
 
 1. **Schema** — `sanity/schemas/documents/*-schema.ts` with icon and preview, only the
    fields that will be used. Register in `sanity/schemas/index.ts`.
