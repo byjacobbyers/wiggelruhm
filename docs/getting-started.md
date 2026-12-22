@@ -20,7 +20,8 @@ it before anything reaches the live site.
 
 ## Part 1: accounts (about 20 minutes, once)
 
-You need three accounts, and you already have one of them (Sanity). Send Jacob your GitHub
+You need three accounts to start, and you already have one of them (Sanity). A fourth,
+Stripe, comes later when you set up memberships. Send Jacob your GitHub
 username when you are done with step 1.
 
 1. **GitHub** — where the site's code is kept.
@@ -70,11 +71,47 @@ Then:
 | Every section, with all its variations | add `/design/sections` |
 | Buttons, forms and small parts | add `/design/components` |
 | The content editor (Sanity Studio) | add `/studio` |
+| Stripe (payments) | https://dashboard.stripe.com |
 | The live site | https://www.wiggelruhm.org |
 
 The preview link opens without a login, for anyone who has it, so share it only with people
 you want to see the work in progress. After Claude says it has saved a change, give it about
 two minutes, then refresh.
+
+## Editing content by clicking on it
+
+Open `/studio` on your preview link and choose **Presentation** at the top. You see the site
+on one side and the editing form on the other. Click any text or image on the page and the
+form jumps to the right field. Changes are drafts until you press Publish, and Publish is
+live (see "Three things to know").
+
+When you add a section to a page, the Studio shows a picture of each kind of section so you
+can choose by eye.
+
+## Beyond the look: the rest of your Squarespace site
+
+Claude also looks at what your Squarespace site *does*: a blog, team profiles, pricing,
+sign-ups, anything it finds. For each one it will explain, in plain words, the simplest way
+to have it on the new site and what that involves, and then help you build it. Nothing from
+your design gets dropped without Claude telling you.
+
+## Memberships and payments
+
+You will need a way to take membership payments, and Claude will walk you through it. The
+tool is **Stripe**.
+
+- You create and own the Stripe account, because it holds your organisation's bank details.
+  Start early: Stripe checks your identity, which can take a day or more.
+- Claude builds the pricing section (for example three membership tiers side by side) and
+  explains each step in Stripe as you go.
+- The simplest set-up, and the one to start with: each tier's button opens Stripe's own
+  secure checkout page. Your site never handles card details.
+- You try it with a pretend card on the preview before anything is real.
+- **Never paste a Stripe password or a "secret key" (it starts with `sk_`) into a
+  conversation with Claude.** Claude will never ask for one. If something needs a secret
+  key, that step goes to Jacob.
+
+To begin, say: "Help me set up memberships with Stripe."
 
 ## How to review
 
@@ -92,8 +129,10 @@ the same section here first.
    **Publish** in the Studio, visitors see that change straight away, even if you opened the
    Studio from the preview link. Design changes are safe on the preview; content changes are
    not. If you are unsure, ask Claude before publishing.
-2. **Only Jacob puts the design live.** When you are happy with the preview, tell Claude
-   "this is ready for Jacob". Claude will package everything up for him to review.
+2. **You decide when it is ready; Jacob presses the button.** The live site is locked so that
+   nothing can change it by accident. When you are happy with the preview, tell Claude "this
+   is ready to go live". Claude packages everything up and gives you a short note to send
+   Jacob. Once he approves, the new design is live within a few minutes.
 3. **The structure stays.** Page addresses, the way pages are built from sections and the
    search-engine setup stay as they are, so the site keeps its Google ranking and stays easy
    to maintain. If your design needs something that does not fit, Claude will tell you and

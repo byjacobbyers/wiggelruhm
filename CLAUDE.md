@@ -27,6 +27,7 @@ not more sections here.
 | `tokens-and-styling.md` | Tokens, theme utilities, shadcn/ui, every place the palette is repeated |
 | `section-composition.md` | Section shell, backgrounds and surfaces, shared fields |
 | `new-section-checklist.md` | Full pipeline when adding or changing a block `_type` |
+| `payments-and-membership.md` | Stripe: guiding the owner through membership tiers and taking payments |
 | `new-document-checklist.md` | Pipeline for a new collection (document `_type`) |
 | `design-gallery-registry.md` | The test that enforces the checklist, and the gallery review to ask the person for |
 | `ai-readability.md` | llms.txt, `.md` twins, the serializer gate |
