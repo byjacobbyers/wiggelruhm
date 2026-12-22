@@ -17,6 +17,8 @@
   side by side, or for keeping a known-good copy while the first keeps moving.
 - Commit in small steps with plain messages and push after each, so the link stays current.
   Do not create other long-lived branches.
+- You do all of this for the person. They never run Git or open GitHub; describe it in the
+  words in `working-with-the-owner.md`.
 - The links need a Vercel login with access to the project. They are not indexed by search
   engines.
 - All three links are registered with Sanity, so the Studio works at `/studio` on each, and
