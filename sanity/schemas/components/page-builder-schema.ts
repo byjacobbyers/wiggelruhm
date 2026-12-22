@@ -21,4 +21,13 @@ export default defineField({
     { type: 'spacerBlock' },
     { type: 'dividerBlock' },
   ],
+  options: {
+    // Thumbnails captured from /design/sections (pnpm sections:previews).
+    insertMenu: {
+      views: [
+        { name: 'grid', previewImageUrl: (type) => `/section-previews/${type}.png` },
+        { name: 'list' },
+      ],
+    },
+  },
 })
