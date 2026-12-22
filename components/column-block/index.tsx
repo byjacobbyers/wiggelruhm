@@ -85,7 +85,7 @@ export default function ColumnBlock({
               {columns.map((column, index) => (
                   <Card
                     key={column._key || index}
-                    className="w-full min-h-0 min-w-0"
+                    className="flex h-full w-full min-h-0 min-w-0 flex-col"
                   >
                     {column.image && (
                       <div className="w-full shrink-0 px-6 py-3">
@@ -101,7 +101,7 @@ export default function ColumnBlock({
                     )}
                     {column.title?.trim() ||
                     (column.content && Array.isArray(column.content)) ? (
-                      <CardContent className="min-h-0 overflow-y-auto text-center text-balance">
+                      <CardContent className="min-h-0 flex-1 overflow-y-auto pt-6 text-center text-balance">
                         {column.title?.trim() ? (
                           <h3 className="text-h4 mb-4 text-balance">
                             {cleanStega(column.title)}
@@ -117,7 +117,7 @@ export default function ColumnBlock({
                     {column.cta && column.cta.active && column.cta.route && (
                       <CardFooter className="mt-auto justify-center border-t pt-6">
                         <Route data={column.cta.route as Parameters<typeof Route>[0]['data']}>
-                          <Button variant="secondary">
+                          <Button>
                             {String((column.cta.route as { title?: string }).title || 'Learn More')}
                           </Button>
                         </Route>
