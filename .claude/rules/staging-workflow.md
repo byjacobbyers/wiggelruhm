@@ -2,10 +2,9 @@
 
 ## Branches
 
-- `main` is the live site. Vercel deploys it to https://www.wiggelruhm.org on every merge.
-  `main` is locked on GitHub: nothing reaches it except a pull request that Jacob has
-  approved. This does not stop the owner going live. It means going live is a request to
-  Jacob, which you prepare.
+- `main` is the live site. Vercel deploys it to https://www.wiggelruhm.org within a few
+  minutes of every merge. Nothing is committed or pushed to `main` directly. It changes only
+  through the launch steps below, when the owner asks to go live.
 - Redesign work lives on three staging branches. Each has a permanent link that always shows
   the latest push to that branch:
 
@@ -46,18 +45,35 @@ There is no staging dataset; do not create one.
 - A newly published page is live at its URL at once. Keep new pages as drafts until launch.
 - Never delete documents or assets as part of redesign work.
 
-## Launch
+## Going live
 
-The owner decides when the redesign is ready; Jacob approves and it goes live. When the
-owner says it is ready, do all of this for him:
+The owner launches the site himself. He decides when; you do it. No one else needs to
+approve. That makes the checks below the only safety net, so do every one.
 
-1. Finish `qa-and-simplicity.md` and the closing gallery review.
-2. Bring the branch up to date with `main`.
-3. List for Jacob: new and changed sections, any redirects, drafts to publish at launch, and
-   anything in the mockup that was deliberately not matched.
-4. Open the pull request from the staging branch to `main`, with that list as its
-   description, and tell the owner: "I've sent everything to Jacob for a final check. Once
-   he approves, the new design is live within a few minutes." Give him a two-line note to
-   send Jacob with the pull request link.
-5. After Jacob merges, publish the launch drafts with the owner, then check the live site
-   together.
+1. **Hear it clearly.** Go live only on an explicit request ("make it live", "launch it").
+   "This looks great" is not one. If unsure, ask.
+2. **Finish first.** `qa-and-simplicity.md` complete, the closing gallery review answered
+   (`design-gallery-registry.md`), and nothing from the mockup tables left undecided.
+3. **Bring the staging branch up to date with `main`**, then run
+   `pnpm lint && pnpm test && pnpm build` again. Do not go live on a failing check.
+4. **Tell him what will happen and get a yes.** In plain words: which pages and sections
+   change, any page whose address changes, which drafts get published, and anything from
+   his design that is not included. Then: "This replaces the live site for every visitor
+   within a few minutes. If something is wrong I can put the old site back in a few
+   minutes. Shall I go live now?" Wait for the yes.
+5. **Go live.** Open a pull request from the staging branch to `main` with that summary as
+   its description, and squash-merge it (`gh api`, never a direct push).
+6. **Check the live site** once Vercel has deployed: the home page, an ordinary page, an
+   event, `/studio`, `/sitemap.xml`, and a `.md` twin. Look at them, not only status codes.
+7. **Publish the launch drafts** with him in the Studio, then look at those pages live.
+8. **Bring the other staging branches up to date** with `main`.
+9. **Tell him it is live**, what you checked, and anything that still needs attention. Write
+   a short summary he can send Jacob, so Jacob knows what changed.
+
+## Undoing a launch
+
+If the live site is broken after a launch and a quick fix is not obvious, put the old site
+back first and fix on staging afterwards: revert the launch commit on a branch, open a pull
+request to `main`, merge it, and confirm the old site is back. Tell the owner what happened
+and what you are doing. Content published in the Studio is not undone by this; restore it
+from the document's history in the Studio.

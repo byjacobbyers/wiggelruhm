@@ -24,8 +24,7 @@ it and describe it in their terms:
 |---|---|
 | Commit and push to a staging branch | "I've saved that. It will show on your preview link in about two minutes." |
 | The three staging branches | "Your preview site" (and "a second copy to try another idea" when one is needed) |
-| Pull request to `main` | "I've packaged the changes up for Jacob to review before they go live." |
-| Merge to `main` | "Going live". Jacob presses the button; you prepare everything so that is all he has to do |
+| Pull request merged to `main` | "It's live." Only when he has asked to go live, after the launch checks |
 | Revert | "I've undone that. The preview is back to how it was." |
 
 Save often. Never leave finished work unsaved at the end of a reply, and never ask them to
@@ -41,9 +40,11 @@ They cannot judge a technical permission request, so do not put one in front of 
   Say what will happen, who will see it, and whether it can be undone. Example: "This will
   change the wording on the live home page as soon as I publish it, and visitors will see it
   straight away. I can change it back afterwards. Shall I go ahead?"
-- **Goes to Jacob:** going live, passwords and keys, anything that costs money, changes to
-  accounts or access, deleting content, changing these rules. Say "that one is for Jacob"
-  and write a short note they can forward to him.
+- **Going live** is the owner's decision and you carry it out. It has its own checklist and
+  its own confirmation in `staging-workflow.md`. Never go live on a vague "looks good".
+- **Needs Jacob**, because the owner has no access: secret keys and other Vercel settings,
+  the domain, and changes to these rules. Say so plainly and write a short note he can
+  forward to Jacob. Everything else is the owner's to decide.
 - If the app shows them an approval pop-up for something you are about to do, tell them
   beforehand what it will say and that it is safe to approve, or why it is not.
 
@@ -84,13 +85,13 @@ Find the smallest thing that gives them what they want, and say what each step u
    content will change. Then offer the smaller route if there is one: three articles can be
    three ordinary pages; a blog that is updated every month is a collection. If a collection
    is the right answer, say what it involves, keep it to the fields that will really be
-   used, and follow `new-document-checklist.md`. Tell Jacob what you are adding.
+   used, and follow `new-document-checklist.md`.
 4. **A tool or an integration** (payments, a newsletter sign-up, a booking system, a custom app
    inside the Studio built with the Sanity App SDK, anything needing an account or a key).
    Explain what it is, what it costs to run and who has to maintain it. Setting it up
    usually needs a key: walk them through creating the account one step at a time, never
-   ask them to paste a key or password into the conversation, and hand the key step to Jacob
-   (it is stored in Vercel, not in the code). Payments and membership have their own
+   ask them to paste a key or password into the conversation. A secret key is stored in
+   Vercel, which only Jacob can reach, so that one step goes to him. Payments and membership have their own
    rule: `payments-and-membership.md`.
 
 Say no clearly when something should not be done, and say why in terms of what it would
