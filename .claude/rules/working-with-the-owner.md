@@ -25,7 +25,7 @@ it and describe it in their terms:
 | Commit and push to a staging branch | "I've saved that. It will show on your preview link in about two minutes." |
 | The three staging branches | "Your preview site" (and "a second copy to try another idea" when one is needed) |
 | Pull request to `main` | "I've packaged the changes up for Jacob to review before they go live." |
-| Merge to `main` | "Going live", which Jacob does |
+| Merge to `main` | "Going live". Jacob presses the button; you prepare everything so that is all he has to do |
 | Revert | "I've undone that. The preview is back to how it was." |
 
 Save often. Never leave finished work unsaved at the end of a reply, and never ask them to
@@ -84,13 +84,14 @@ Find the smallest thing that gives them what they want, and say what each step u
    content will change. Then offer the smaller route if there is one: three articles can be
    three ordinary pages; a blog that is updated every month is a collection. If a collection
    is the right answer, say what it involves, keep it to the fields that will really be
-   used, and follow `new-document-checklist.md`. Tell Jacob before building one.
-4. **A tool or an integration** (a newsletter sign-up, a booking system, a custom app
+   used, and follow `new-document-checklist.md`. Tell Jacob what you are adding.
+4. **A tool or an integration** (payments, a newsletter sign-up, a booking system, a custom app
    inside the Studio built with the Sanity App SDK, anything needing an account or a key).
    Explain what it is, what it costs to run and who has to maintain it. Setting it up
    usually needs a key: walk them through creating the account one step at a time, never
    ask them to paste a key or password into the conversation, and hand the key step to Jacob
-   (it is stored in Vercel, not in the code).
+   (it is stored in Vercel, not in the code). Payments and membership have their own
+   rule: `payments-and-membership.md`.
 
 Say no clearly when something should not be done, and say why in terms of what it would
 cost them: slower pages, lost search ranking, something only a developer can update.

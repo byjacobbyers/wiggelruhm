@@ -32,6 +32,11 @@ Write down:
 - Shape: corner radius, shadows, spacing rhythm, content width.
 - Header, footer and navigation layout.
 - Every distinct section, page by page, in order.
+- Everything the mockup *does*, not only how it looks. The owner may have built things on
+  Squarespace that this site has no place for yet, and Jacob may not know about them. Look
+  for: a blog or news list, team or teacher profiles, a shop or products, membership or
+  pricing tiers, donations, bookings or class sign-ups, newsletter sign-up, forms, galleries
+  that behave like collections, testimonials, member-only pages, embedded third-party tools.
 
 If the site cannot be reached, find out why before falling back. A password page: ask the
 person for the site password (Squarespace trial sites have one) or to make the site public.
@@ -50,6 +55,18 @@ the order in `prefer-existing-sections.md`:
 A "New" row needs a sentence saying why no existing block could be extended. Their approval
 of the table is the permission to build it.
 
+Then a second table, for what the mockup does that this site cannot do yet:
+
+| What the mockup has | Smallest way to build it here | What it involves | Who decides |
+| ------------------- | ----------------------------- | ---------------- | ----------- |
+
+Size each row with "When they ask for something new" in `working-with-the-owner.md`:
+content, a section, a collection, or a tool. Explain each in plain words so the owner
+understands what he is choosing, guide him through building all of it, and include the
+table in the hand-off to Jacob. Pricing or membership follows `payments-and-membership.md`.
+Nothing the mockup has should be silently dropped: build it, or list it as not built and
+say why.
+
 ## 3. Build in this order
 
 1. Tokens, then every other place the palette lives (`tokens-and-styling.md`). Most of a
@@ -60,7 +77,9 @@ of the table is the permission to build it.
    documents.
 4. Existing sections, restyled or extended, one at a time. Check each at `/design/sections`.
 5. New sections, one at a time (`new-section-checklist.md`).
-6. Section choices on real pages, in Sanity (`staging-workflow.md`).
+6. New collections and tools from the second table, smallest first
+   (`new-document-checklist.md`, `payments-and-membership.md`).
+7. Section choices on real pages, in Sanity (`staging-workflow.md`).
 
 Push after each step so the staging link shows it, and send the gallery reminder from
 `design-gallery-registry.md` whenever sections changed.
@@ -71,9 +90,9 @@ These keep search rankings and keep the site familiar to maintain.
 
 - **URLs.** Every page and event keeps its slug. If one truly has to move, add a permanent
   redirect in `next.config.ts` in the same change and tell Jacob.
-- **The content model.** No renamed or removed fields or block types, no second
-  page-builder. A new collection is a separate request, not part of a redesign
-  (`working-with-the-owner.md`).
+- **The content model that exists.** No renamed or removed fields or block types, no second
+  page-builder. New collections the mockup needs are added alongside, following
+  `new-document-checklist.md`.
 - **Content.** The redesign is about looks. Existing copy, images and page structure in
   Sanity stay as they are unless the person asks for a specific content change.
 - **Headings.** One `h1` per page, levels in order. Big text comes from a style, not from a
