@@ -51,8 +51,9 @@ These keep search rankings and keep the site familiar to maintain.
 
 - **URLs.** Every page and event keeps its slug. If one truly has to move, add a permanent
   redirect in `next.config.ts` in the same change and tell Jacob.
-- **The content model.** No new document types, no renamed or removed fields or block types,
-  no second page-builder.
+- **The content model.** No renamed or removed fields or block types, no second
+  page-builder. A new collection is a separate request, not part of a redesign
+  (`working-with-the-owner.md`).
 - **Content.** The redesign is about looks. Existing copy, images and page structure in
   Sanity stay as they are unless the person asks for a specific content change.
 - **Headings.** One `h1` per page, levels in order. Big text comes from a style, not from a
