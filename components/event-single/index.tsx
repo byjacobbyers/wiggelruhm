@@ -52,13 +52,13 @@ export default function EventSingle({ event }: EventSingleProps) {
           {showCopyForAiButton ? <CopyForAiButton /> : null}
         </div>
       ) : null}
-      <section className="container flex flex-col items-center py-24 text-center content">
+      <section className="container flex w-full flex-col items-center px-5 py-24 text-center content">
         {typeLabel ? (
           <p className="mb-3 text-sm font-semibold tracking-wider text-muted-foreground uppercase">
             {typeLabel}
           </p>
         ) : null}
-        <h1 className="mb-6">{title || 'Untitled Event'}</h1>
+        <h1 className="mb-6 w-full [overflow-wrap:anywhere]">{title || 'Untitled Event'}</h1>
         {soldOut && <span className="text-destructive font-semibold mb-6">Sold Out</span>}
         <div className="flex flex-col gap-2 text-xl text-muted-foreground content">
           {startDate && (
